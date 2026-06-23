@@ -602,311 +602,258 @@ input  { font-family: inherit; }
    PRÜFUNGSMODUS – AKTIV
 ══════════════════════════════════════════════════════════════════════════ */
 #screen-pruef { flex-direction: column; }
-
-.pruef-layout {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
+.pruef-layout { display: flex; flex: 1; overflow: hidden; }
 
 /* Cant sidebar */
 .cant-sidebar {
-  width: 200px;
+  width: 190px;
   background: var(--surface);
   border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
+  display: flex; flex-direction: column; flex-shrink: 0;
 }
 .cant-sidebar.hidden { display: none; }
 .cant-sidebar-title {
   padding: .6rem 1rem;
-  font-size: .7rem;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: var(--text3);
-  border-bottom: 1px solid var(--border);
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text3); border-bottom: 1px solid var(--border);
 }
 .cant-list { flex: 1; overflow-y: auto; padding: .4rem; }
 .cant-list-item {
-  width: 100%;
-  background: none;
-  border: 1px solid transparent;
-  color: var(--text2);
-  text-align: left;
-  padding: .35rem .6rem;
-  border-radius: 4px;
-  font-size: .78rem;
-  font-family: var(--font);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .3rem;
-  transition: all .1s;
-  margin-bottom: 2px;
+  width: 100%; background: none; border: 1px solid transparent;
+  color: var(--text2); text-align: left; padding: .35rem .6rem;
+  border-radius: 4px; font-size: .78rem; font-family: var(--font);
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: space-between; gap: .3rem;
+  transition: all .1s; margin-bottom: 2px;
 }
 .cant-list-item:hover { background: var(--surface2); color: var(--text); }
-.cant-list-item.active {
-  background: rgba(200,168,75,.12);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.cant-list-item.done {
-  color: var(--text3);
-  text-decoration: line-through;
-}
+.cant-list-item.active { background: rgba(200,168,75,.12); border-color: var(--accent); color: var(--accent); }
+.cant-list-item.done { color: var(--text3); text-decoration: line-through; }
 .cant-list-item .cant-pflicht { color: var(--pflicht); font-size: .65rem; }
-.cant-skip-btn {
-  background: none;
-  border: none;
-  color: var(--text3);
-  font-size: .7rem;
-  cursor: pointer;
-  white-space: nowrap;
-  padding: 0 .2rem;
-}
+.cant-skip-btn { background: none; border: none; color: var(--text3); font-size: .7rem; cursor: pointer; padding: 0 .2rem; }
 .cant-skip-btn:hover { color: var(--accent); }
 .cant-sidebar-hint {
-  padding: .5rem .75rem;
-  font-size: .68rem;
-  color: var(--text3);
-  border-top: 1px solid var(--border);
-  line-height: 1.4;
-  font-style: italic;
+  padding: .5rem .75rem; font-size: .68rem; color: var(--text3);
+  border-top: 1px solid var(--border); line-height: 1.4; font-style: italic;
 }
 
 /* Prüfung Hauptbereich */
 .pruef-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2rem;
-  overflow-y: auto;
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; padding: 1.5rem 2rem; overflow-y: auto;
 }
 
 .pruef-thema-bar {
-  width: 100%;
-  max-width: 700px;
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
+  width: 100%; max-width: 780px; display: flex;
+  align-items: center; gap: .75rem; margin-bottom: 1.25rem; flex-wrap: wrap;
 }
-.pruef-thema-label {
-  font-size: .75rem;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: var(--text3);
-}
-.pruef-thema-name {
-  color: var(--accent);
-  font-size: .9rem;
-}
-.pruef-block-info {
-  margin-left: auto;
-  font-size: .75rem;
-  color: var(--text3);
-}
+.pruef-thema-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text3); }
+.pruef-thema-name { color: var(--accent); font-size: .9rem; }
+.pruef-block-info { margin-left: auto; font-size: .75rem; color: var(--text3); }
 
-/* Frage-Karte im Prüfungsmodus */
+/* Frage-Karte */
 .pruef-card {
-  width: 100%;
-  max-width: 700px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 2rem;
-  margin-bottom: 1.5rem;
+  width: 100%; max-width: 780px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem;
 }
 .pruef-card-tag {
-  font-size: .7rem;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: var(--text3);
-  margin-bottom: .75rem;
-  display: flex;
-  gap: .5rem;
-  align-items: center;
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text3); margin-bottom: .6rem; display: flex; gap: .5rem; align-items: center;
 }
 .pruef-card-tag .star { color: var(--pflicht); }
-.pruef-question {
-  font-size: 1.15rem;
-  line-height: 1.55;
-  margin-bottom: 1.5rem;
-}
+.pruef-question { font-size: 1.1rem; line-height: 1.55; margin-bottom: 1.25rem; }
 .pruef-answer-wrap { display: none; }
 .pruef-answer-wrap.visible { display: block; }
-.pruef-answer-label {
-  font-size: .7rem;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: var(--text3);
-  margin-bottom: .5rem;
-}
+.pruef-answer-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text3); margin-bottom: .5rem; }
 .pruef-answer {
-  font-size: .95rem;
-  line-height: 1.6;
-  color: var(--text);
-  background: var(--surface2);
-  border-radius: var(--radius);
-  padding: 1rem;
-  margin-bottom: .75rem;
+  font-size: .92rem; line-height: 1.6; color: var(--text);
+  background: var(--surface2); border-radius: var(--radius); padding: .85rem; margin-bottom: .6rem;
 }
 .pruef-hinweis {
-  font-size: .82rem;
-  color: var(--text2);
-  background: rgba(200,168,75,.07);
-  border-left: 2px solid var(--accent);
-  padding: .5rem .75rem;
-  border-radius: 0 4px 4px 0;
-  margin-bottom: .5rem;
+  font-size: .82rem; color: var(--text2);
+  background: rgba(200,168,75,.07); border-left: 2px solid var(--accent);
+  padding: .5rem .75rem; border-radius: 0 4px 4px 0; margin-bottom: .5rem;
 }
-.pruef-source {
-  font-size: .72rem;
-  color: var(--text3);
-  font-style: italic;
+.pruef-source { font-size: .72rem; color: var(--text3); font-style: italic; }
+.pruef-card.cant-card { border-color: rgba(200,168,75,.4); }
+.cant-card-label {
+  display: inline-block; background: rgba(200,168,75,.15); color: var(--accent);
+  font-size: .7rem; padding: .15rem .5rem; border-radius: 3px;
+  margin-bottom: .6rem; letter-spacing: .06em; text-transform: uppercase;
 }
 
+/* ── Bewertungs-Grid ─────────────────────────────────────────────────────── */
+.bewertung-section {
+  width: 100%; max-width: 780px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem;
+}
+.bew-legend {
+  font-size: .7rem; color: var(--text3); margin-bottom: .85rem;
+  display: flex; gap: 1rem; flex-wrap: wrap;
+}
+.bew-legend span { white-space: nowrap; }
+.bew-grid {
+  display: grid;
+  gap: .6rem;
+}
+.bew-row {
+  display: flex; align-items: center; gap: .75rem;
+}
+.bew-name {
+  font-size: .88rem; color: var(--text);
+  min-width: 90px; max-width: 110px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-style: italic;
+}
+.bew-stars {
+  display: flex; gap: .3rem; flex: 1;
+}
+.bew-star {
+  width: 36px; height: 36px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--radius); color: var(--text2);
+  font-size: .9rem; font-family: var(--font); font-weight: bold;
+  cursor: pointer; transition: all .12s;
+  display: flex; align-items: center; justify-content: center;
+}
+.bew-star:hover { border-color: var(--accent); color: var(--accent); }
+.bew-star.sel-1 { background: #c0392b; border-color: #c0392b; color: #fff; }
+.bew-star.sel-2 { background: #e67e22; border-color: #e67e22; color: #fff; }
+.bew-star.sel-3 { background: #f1c40f; border-color: #f1c40f; color: #0f1117; }
+.bew-star.sel-4 { background: #2ecc71; border-color: #2ecc71; color: #fff; }
+.bew-star.sel-5 { background: #27ae60; border-color: #27ae60; color: #fff; }
+.bew-skip {
+  background: none; border: 1px solid var(--border);
+  color: var(--text3); padding: 0 .6rem; height: 36px;
+  border-radius: var(--radius); font-size: .75rem;
+  font-family: var(--font); cursor: pointer; white-space: nowrap;
+  transition: all .12s; flex-shrink: 0;
+}
+.bew-skip:hover { border-color: var(--border2); color: var(--text2); }
+.bew-skip.skipped { background: var(--surface2); color: var(--text3); border-style: dashed; }
+
+/* Prüfung Controls */
 .pruef-controls {
-  width: 100%;
-  max-width: 700px;
-  display: flex;
-  gap: .75rem;
-  flex-wrap: wrap;
+  width: 100%; max-width: 780px;
+  display: flex; gap: .75rem; align-items: center;
 }
 .btn-show-answer {
-  background: var(--surface2);
-  border: 1px solid var(--border2);
-  color: var(--text);
-  padding: .55rem 1.5rem;
-  border-radius: var(--radius);
-  font-size: .9rem;
-  font-family: var(--font);
-  transition: all .15s;
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); padding: .55rem 1.5rem; border-radius: var(--radius);
+  font-size: .9rem; font-family: var(--font); transition: all .15s;
 }
 .btn-show-answer:hover { border-color: var(--accent); color: var(--accent); }
 .btn-weiter {
-  background: var(--accent);
-  color: #0f1117;
-  padding: .55rem 1.5rem;
-  border-radius: var(--radius);
-  font-size: .9rem;
-  font-weight: bold;
-  font-family: var(--font);
+  background: var(--accent); color: #0f1117;
+  padding: .55rem 1.5rem; border-radius: var(--radius);
+  font-size: .9rem; font-weight: bold; font-family: var(--font);
   transition: background .15s;
 }
 .btn-weiter:hover { background: var(--accent2); }
+.btn-ueberspringen {
+  background: none; border: 1px solid var(--border);
+  color: var(--text3); padding: .55rem 1rem; border-radius: var(--radius);
+  font-size: .85rem; font-family: var(--font); transition: all .15s;
+  margin-left: auto;
+}
+.btn-ueberspringen:hover { color: var(--text2); border-color: var(--border2); }
 
 /* Themenwahl nach 5er-Block */
-.themen-wahl {
-  width: 100%;
-  max-width: 700px;
-}
-.themen-wahl h3 {
-  color: var(--accent);
-  margin-bottom: 1rem;
-  font-size: 1rem;
-}
-.themen-wahl-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: .6rem;
-}
+.themen-wahl { width: 100%; max-width: 780px; }
+.themen-wahl h3 { color: var(--accent); margin-bottom: 1rem; font-size: 1rem; }
+.themen-wahl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: .6rem; }
 .themen-wahl-btn {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text2);
-  padding: .7rem 1rem;
-  border-radius: var(--radius);
-  font-family: var(--font);
-  font-size: .85rem;
-  text-align: left;
-  transition: all .15s;
-  cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text2); padding: .7rem 1rem; border-radius: var(--radius);
+  font-family: var(--font); font-size: .85rem; text-align: left;
+  transition: all .15s; cursor: pointer;
 }
 .themen-wahl-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .themen-wahl-btn:disabled { opacity: .35; cursor: not-allowed; }
 .themen-wahl-btn .tw-count { font-size: .72rem; color: var(--text3); display: block; margin-top: .2rem; }
 .themen-wahl-btn.fertig { border-color: var(--green); color: var(--green); }
 
-/* Cant-Karte im Prüfungsmodus */
-.pruef-card.cant-card { border-color: rgba(200,168,75,.4); }
-.cant-card-label {
-  display: inline-block;
-  background: rgba(200,168,75,.15);
-  color: var(--accent);
-  font-size: .7rem;
-  padding: .15rem .5rem;
-  border-radius: 3px;
-  margin-bottom: .75rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
 /* ══════════════════════════════════════════════════════════════════════════
    AUSWERTUNG
 ══════════════════════════════════════════════════════════════════════════ */
 #screen-auswertung {
-  align-items: center;
-  justify-content: flex-start;
-  padding: 2rem;
-  overflow-y: auto;
+  align-items: center; justify-content: flex-start;
+  padding: 2rem; overflow-y: auto;
 }
-.auswertung-box {
-  width: 100%;
-  max-width: 680px;
+.auswertung-box { width: 100%; max-width: 780px; }
+.auswertung-box h2 { color: var(--accent); font-size: 1.3rem; margin-bottom: .25rem; }
+.auswertung-meta { font-size: .8rem; color: var(--text3); margin-bottom: 1.5rem; }
+
+/* Prüfling-Tabs in Auswertung */
+.ausw-tabs {
+  display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.5rem;
 }
-.auswertung-box h2 {
-  color: var(--accent);
-  font-size: 1.3rem;
-  margin-bottom: .25rem;
+.ausw-tab {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text2); padding: .4rem 1rem; border-radius: 20px;
+  font-size: .85rem; font-family: var(--font); cursor: pointer;
+  transition: all .15s;
 }
-.auswertung-meta {
-  font-size: .8rem;
-  color: var(--text3);
-  margin-bottom: 2rem;
-}
+.ausw-tab.active { background: var(--accent); border-color: var(--accent); color: #0f1117; font-weight: bold; }
+.ausw-tab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+.ausw-pruefl-section { display: none; }
+.ausw-pruefl-section.active { display: block; }
+
 .auswertung-thema {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 1rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem;
 }
 .auswertung-thema h3 {
-  font-size: .85rem;
-  color: var(--text2);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  margin-bottom: 1rem;
+  font-size: .85rem; color: var(--text2);
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1rem;
 }
 .score-row {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: .6rem;
-  font-size: .88rem;
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: .6rem; font-size: .88rem;
 }
 .score-label { color: var(--text2); min-width: 140px; }
-.score-val { color: var(--text); font-size: 1.1rem; min-width: 60px; }
-.score-bar-wrap {
-  flex: 1;
-  height: 8px;
-  background: var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.score-bar-fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width .4s;
-}
+.score-val { color: var(--text); font-size: 1.05rem; min-width: 70px; }
+.score-bar-wrap { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 4px; transition: width .4s; }
 .score-bar-fill.gut    { background: var(--green); }
 .score-bar-fill.mittel { background: var(--accent); }
 .score-bar-fill.schlecht { background: var(--red); }
+
+/* Verlaufstabelle */
+.verlauf-toggle {
+  background: none; border: 1px solid var(--border); color: var(--text3);
+  padding: .35rem .8rem; border-radius: var(--radius); font-size: .78rem;
+  font-family: var(--font); cursor: pointer; margin-top: 1rem;
+  transition: all .15s;
+}
+.verlauf-toggle:hover { border-color: var(--border2); color: var(--text2); }
+.verlauf-table {
+  width: 100%; border-collapse: collapse; margin-top: .75rem;
+  font-size: .8rem; display: none;
+}
+.verlauf-table.visible { display: table; }
+.verlauf-table th {
+  text-align: left; padding: .4rem .6rem;
+  color: var(--text3); font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .06em; border-bottom: 1px solid var(--border);
+}
+.verlauf-table td { padding: .4rem .6rem; border-bottom: 1px solid var(--border); color: var(--text2); }
+.verlauf-table tr:last-child td { border-bottom: none; }
+.note-badge {
+  display: inline-block; width: 22px; height: 22px;
+  border-radius: 50%; text-align: center; line-height: 22px;
+  font-size: .78rem; font-weight: bold; color: #fff;
+}
+.note-1 { background: #c0392b; }
+.note-2 { background: #e67e22; }
+.note-3 { background: #f1c40f; color: #0f1117; }
+.note-4 { background: #2ecc71; }
+.note-5 { background: #27ae60; }
+
+.auswertung-neu { margin-top: 2rem; display: flex; gap: .75rem; }
 
 .auswertung-neu {
   margin-top: 2rem;
@@ -1199,7 +1146,7 @@ input  { font-family: inherit; }
     <div class="cant-sidebar" id="cant-sidebar">
       <div class="cant-sidebar-title">Canten</div>
       <div class="cant-list" id="cant-list"></div>
-      <div class="cant-sidebar-hint">Klick → sofort prüfen &nbsp;·&nbsp; ↩ = überspringen</div>
+      <div class="cant-sidebar-hint">Klick → sofort prüfen &nbsp;·&nbsp; ↩ = zurück</div>
     </div>
 
     <!-- Main -->
@@ -1211,8 +1158,8 @@ input  { font-family: inherit; }
         <span class="pruef-block-info" id="pruef-block-info"></span>
       </div>
 
-      <!-- Frage-/Cant-Karte -->
-      <div id="pruef-karte-wrap" style="width:100%;max-width:700px">
+      <!-- Frage-Karte -->
+      <div id="pruef-karte-wrap" style="width:100%;max-width:780px">
         <div class="pruef-card" id="pruef-card">
           <div class="pruef-card-tag" id="pruef-card-tag"></div>
           <div class="pruef-question" id="pruef-question"></div>
@@ -1223,13 +1170,27 @@ input  { font-family: inherit; }
             <div class="pruef-source" id="pruef-source"></div>
           </div>
         </div>
-        <div class="pruef-controls" id="pruef-controls">
+
+        <!-- Bewertungsbereich -->
+        <div class="bewertung-section" id="bewertung-section" style="display:none">
+          <div class="bew-legend">
+            <span>1 = ungenügend</span>
+            <span>2 = schwach</span>
+            <span>3 = ausreichend</span>
+            <span>4 = gut</span>
+            <span>5 = sehr gut</span>
+          </div>
+          <div class="bew-grid" id="bew-grid"></div>
+        </div>
+
+        <div class="pruef-controls">
           <button class="btn-show-answer" id="btn-show-answer" onclick="showAnswer()">Antwort zeigen</button>
           <button class="btn-weiter" id="btn-weiter" onclick="naechsteFrage()" style="display:none">Weiter →</button>
+          <button class="btn-ueberspringen" onclick="fragUeberspringen()">Überspringen</button>
         </div>
       </div>
 
-      <!-- Themenwahl nach Block -->
+      <!-- Themenwahl nach 5er-Block -->
       <div class="themen-wahl" id="themen-wahl" style="display:none">
         <h3>Welches Thema als nächstes?</h3>
         <div class="themen-wahl-grid" id="themen-wahl-grid"></div>
@@ -1250,7 +1211,8 @@ input  { font-family: inherit; }
   <div class="auswertung-box">
     <h2>Prüfungsauswertung</h2>
     <div class="auswertung-meta" id="ausw-meta"></div>
-    <div id="ausw-themen"></div>
+    <div class="ausw-tabs" id="ausw-tabs"></div>
+    <div id="ausw-content"></div>
     <div class="auswertung-neu">
       <button class="btn-primary" style="max-width:220px" onclick="showScreen('screen-start')">Neue Prüfung</button>
     </div>
@@ -1820,63 +1782,43 @@ function addVulgo(e) {
   input.value = '';
   renderVulgos();
 }
-
-function removeVulgo(i) {
-  state.vulgos.splice(i, 1);
-  renderVulgos();
-}
-
+function removeVulgo(i) { state.vulgos.splice(i,1); renderVulgos(); }
 function renderVulgos() {
-  const cont = document.getElementById('vulgos-tags');
-  cont.innerHTML = state.vulgos.map((v,i) =>
-    `<span class="vulgo-tag">${v} <button onclick="removeVulgo(${i})">×</button></span>`
-  ).join('');
+  document.getElementById('vulgos-tags').innerHTML = state.vulgos.map((v,i) =>
+    `<span class="vulgo-tag">${v} <button onclick="removeVulgo(${i})">×</button></span>`).join('');
 }
 
 function startPruefung() {
   const seed = document.getElementById('seed-input').value.trim() || String(Date.now());
   state.seed = seed;
-
-  // Gewählte Themen
   state.gewaehlteThemen = [];
   state.mitCanten = false;
   document.querySelectorAll('#setup-themen-grid input:checked').forEach(cb => {
     if (cb.value === 'canten') state.mitCanten = true;
     else state.gewaehlteThemen.push(cb.value);
   });
-
   if (!state.gewaehlteThemen.length && !state.mitCanten) return;
 
-  // RNG
   const rng = seedRng(seed);
-
-  // Fragen pro Thema shuffeln
   state.pruefKarten = {};
   for (const t of state.gewaehlteThemen) {
-    const fragen = getFragenFuerThema(t);
-    state.pruefKarten[t] = shuffle(fragen, rng);
+    state.pruefKarten[t] = shuffle(getFragenFuerThema(t), rng).map(f => ({...f, _gezeigt: false}));
   }
-
-  // Canten shuffeln
   state.pruefCantenList = state.mitCanten ? shuffle(CANTEN[state.pruefung], rng) : [];
 
-  // Scores initialisieren
+  // Scores pro Prüfling: { vulgo: { thema: {alle:[], stern:[]}, _verlauf:[] } }
+  const vulgos = state.vulgos.length ? state.vulgos : ['Prüfling'];
   state.pruefScores = {};
-  for (const t of state.gewaehlteThemen) {
-    const fragen = state.pruefKarten[t];
-    const stern = fragen.filter(f => f.wichtigkeit === '★' || (typeof f.wichtigkeit==='object' && f.wichtigkeit[state.pruefung]==='★')).length;
-    state.pruefScores[t] = { total: 0, stern: 0, totalMax: fragen.length, sternMax: stern, gezeigt: 0 };
+  for (const v of vulgos) {
+    state.pruefScores[v] = { _verlauf: [] };
+    for (const t of state.gewaehlteThemen) state.pruefScores[v][t] = { alle: [], stern: [] };
+    if (state.mitCanten) state.pruefScores[v]['_canten'] = { alle: [], stern: [] };
   }
-  if (state.mitCanten) {
-    state.pruefScores['_canten'] = { total: 0, stern: 0, totalMax: state.pruefCantenList.length,
-      sternMax: state.pruefCantenList.filter(c=>c.pflicht).length, gezeigt: 0 };
-  }
+  state.aktBewertungen = {};
 
-  // UI
   document.getElementById('pruef-pruefung-badge').textContent = state.pruefung;
-  document.getElementById('pruef-vulgos-bar').textContent = state.vulgos.length ? state.vulgos.join(', ') : '';
+  document.getElementById('pruef-vulgos-bar').textContent = vulgos.join(' · ');
   document.getElementById('cant-sidebar').classList.toggle('hidden', !state.mitCanten);
-
   showScreen('screen-pruef');
   renderCantSidebar();
   zeigeThemenWahl();
@@ -1887,32 +1829,28 @@ function startPruefung() {
 ══════════════════════════════════════════════════════════════════════════ */
 let pruefAktivFrage = null;
 let pruefAktivIstCant = false;
+let pruefAktivCantIdx = null;
 
 function zeigeThemenWahl() {
   document.getElementById('pruef-karte-wrap').style.display = 'none';
   document.getElementById('themen-wahl').style.display = 'block';
-
   const grid = document.getElementById('themen-wahl-grid');
   grid.innerHTML = '';
+  const labels = {Biercomment:'Biercomment',Centralstatuten:'Centralstatuten',
+    Farben_Geschaeftsordnung:'Farben & GO',Geschichte:'Geschichte',
+    SchweizGeschichte:'Schweizer Geschichte',Sektionsstatuten:'Sektionsstatuten'};
   for (const t of state.gewaehlteThemen) {
-    const score = state.pruefScores[t];
-    const remaining = score.totalMax - score.gezeigt;
-    const fertig = remaining === 0;
-    const label = {
-      Biercomment: 'Biercomment', Centralstatuten: 'Centralstatuten',
-      Farben_Geschaeftsordnung: 'Farben & GO', Geschichte: 'Geschichte',
-      SchweizGeschichte: 'Schweizer Geschichte', Sektionsstatuten: 'Sektionsstatuten'
-    }[t] || t;
+    const fragen = state.pruefKarten[t] || [];
+    const verbleibend = fragen.filter(f => !f._gezeigt).length;
+    const fertig = verbleibend === 0;
     const btn = document.createElement('button');
-    btn.className = `themen-wahl-btn ${fertig ? 'fertig' : ''}`;
+    btn.className = `themen-wahl-btn ${fertig?'fertig':''}`;
     btn.disabled = fertig;
-    btn.innerHTML = `${label}<span class="tw-count">${fertig ? '✓ abgeschlossen' : `${remaining} Fragen verbleibend`}</span>`;
+    btn.innerHTML = `${labels[t]||t}<span class="tw-count">${fertig?'✓ abgeschlossen':`${verbleibend} verbleibend`}</span>`;
     btn.onclick = () => starteThema(t);
     grid.appendChild(btn);
   }
-
-  // Alle fertig?
-  const alleFertig = state.gewaehlteThemen.every(t => state.pruefScores[t].gezeigt >= state.pruefScores[t].totalMax);
+  const alleFertig = state.gewaehlteThemen.every(t => (state.pruefKarten[t]||[]).every(f=>f._gezeigt));
   if (alleFertig) beendenPruefung();
 }
 
@@ -1926,146 +1864,182 @@ function starteThema(t) {
 
 function naechsteFrage() {
   pruefAktivIstCant = false;
-  state.aktiveCantIdx = null;
-
+  pruefAktivCantIdx = null;
+  pruefAktivFrage = null;
   const t = state.pruefThema;
-  const score = state.pruefScores[t];
-  const fragen = state.pruefKarten[t];
-  const idx = score.gezeigt;
-
-  // 5er-Block voll oder Thema fertig?
-  if (state.blockCount >= 5 || idx >= fragen.length) {
-    if (idx >= fragen.length) {
-      // Thema komplett
-      document.getElementById('themen-wahl').style.display = 'block';
-      document.getElementById('pruef-karte-wrap').style.display = 'none';
-      zeigeThemenWahl();
-    } else {
-      // Block voll → Themenwahl
-      state.blockCount = 0;
-      zeigeThemenWahl();
-    }
+  const naechste = (state.pruefKarten[t]||[]).find(f => !f._gezeigt);
+  if (state.blockCount >= 5 || !naechste) {
+    state.blockCount = 0;
+    document.getElementById('themen-wahl').style.display = 'block';
+    document.getElementById('pruef-karte-wrap').style.display = 'none';
+    zeigeThemenWahl();
     return;
   }
-
-  const f = fragen[idx];
-  pruefAktivFrage = f;
-  score.gezeigt++;
+  naechste._gezeigt = true;
+  pruefAktivFrage = naechste;
   state.blockCount++;
-
   const p = state.pruefung;
-  const kontextKey = ['paragraph','artikel','themenbereich','kapitel'].find(k => f[k] !== undefined && f[k] !== '');
-  const kontext = kontextKey ? f[kontextKey] : '';
-  const istStern = f.wichtigkeit === '★' || (typeof f.wichtigkeit==='object' && f.wichtigkeit[p]==='★');
-  const label = { Biercomment:'Biercomment', Centralstatuten:'Centralstatuten',
-    Farben_Geschaeftsordnung:'Farben & GO', Geschichte:'Geschichte',
-    SchweizGeschichte:'Schweizer Geschichte', Sektionsstatuten:'Sektionsstatuten' }[t] || t;
+  const labels = {Biercomment:'Biercomment',Centralstatuten:'Centralstatuten',
+    Farben_Geschaeftsordnung:'Farben & GO',Geschichte:'Geschichte',
+    SchweizGeschichte:'Schweizer Geschichte',Sektionsstatuten:'Sektionsstatuten'};
+  const kontextKey = ['paragraph','artikel','themenbereich','kapitel'].find(k=>naechste[k]!==undefined&&naechste[k]!=='');
+  const kontext = kontextKey ? naechste[kontextKey] : '';
+  const istStern = naechste.wichtigkeit==='★'||(typeof naechste.wichtigkeit==='object'&&naechste.wichtigkeit[p]==='★');
 
-  document.getElementById('pruef-thema-name').textContent = label;
-  document.getElementById('pruef-block-info').textContent = `Frage ${state.blockCount}/5 · Block`;
-
-  const card = document.getElementById('pruef-card');
-  card.className = 'pruef-card';
+  document.getElementById('pruef-thema-name').textContent = labels[t]||t;
+  document.getElementById('pruef-block-info').textContent = `Frage ${state.blockCount}/5`;
+  document.getElementById('pruef-card').className = 'pruef-card';
   document.getElementById('pruef-card-tag').innerHTML =
-    `${f.art}${istStern ? ' <span class="star">★ Pflicht</span>' : ''}${kontext ? ' · ' + kontext : ''}`;
-  document.getElementById('pruef-question').textContent = f.frage;
-
-  // Antwort vorbereiten
-  const antwortObj = f.antwort;
-  const hatVarianten = typeof antwortObj === 'object' && (antwortObj.BP || antwortObj.BFP);
-  const antwortText = hatVarianten ? (antwortObj[p] || '') : (antwortObj || '');
-  document.getElementById('pruef-answer').textContent = antwortText;
-
-  const hinweisObj = f.hinweis;
-  const hinweisText = typeof hinweisObj === 'object' ? (hinweisObj[p] || '') : (hinweisObj || '');
-  const hinweisEl = document.getElementById('pruef-hinweis');
-  hinweisEl.style.display = hinweisText ? 'block' : 'none';
-  hinweisEl.textContent = hinweisText ? `Tipp: ${hinweisText}` : '';
-
-  document.getElementById('pruef-source').textContent = f.quelle ? `Quelle: ${f.quelle}` : '';
-  document.getElementById('pruef-answer-wrap').classList.remove('visible');
-  document.getElementById('btn-show-answer').style.display = '';
-  document.getElementById('btn-weiter').style.display = 'none';
-  renderCantSidebar();
+    `${naechste.art}${istStern?' <span class="star">★ Pflicht</span>':''}${kontext?' · '+kontext:''}`;
+  document.getElementById('pruef-question').textContent = naechste.frage;
+  const ao = naechste.antwort;
+  document.getElementById('pruef-answer').textContent = typeof ao==='object'?(ao[p]||''):(ao||'');
+  const ho = naechste.hinweis;
+  const ht = typeof ho==='object'?(ho[p]||''):(ho||'');
+  const hEl = document.getElementById('pruef-hinweis');
+  hEl.style.display = ht?'block':'none';
+  hEl.textContent = ht?`Tipp: ${ht}`:'';
+  document.getElementById('pruef-source').textContent = naechste.quelle?`Quelle: ${naechste.quelle}`:'';
+  resetBewertungsUI(istStern);
 }
 
 function showAnswer() {
   document.getElementById('pruef-answer-wrap').classList.add('visible');
   document.getElementById('btn-show-answer').style.display = 'none';
   document.getElementById('btn-weiter').style.display = '';
-  // Score zählen (vereinfacht: jede gezeigte Frage = 1 Punkt möglich; Prüfer entscheidet mental)
-  if (!pruefAktivIstCant && pruefAktivFrage) {
-    const t = state.pruefThema;
-    const p = state.pruefung;
-    const istStern = pruefAktivFrage.wichtigkeit === '★' ||
-      (typeof pruefAktivFrage.wichtigkeit==='object' && pruefAktivFrage.wichtigkeit[p]==='★');
-    state.pruefScores[t].total++;
-    if (istStern) state.pruefScores[t].stern++;
+  document.getElementById('bewertung-section').style.display = 'block';
+}
+
+function fragUeberspringen() {
+  if (pruefAktivIstCant) {
+    pruefAktivCantIdx = null; pruefAktivIstCant = false;
+    renderCantSidebar();
+    if (state.pruefThema) naechsteFrage(); else zeigeThemenWahl();
+  } else {
+    naechsteFrage();
   }
 }
 
-/* ── Cant Sidebar Prüfungsmodus ──────────────────────────────────────────── */
+/* ── Bewertungs-UI ─────────────────────────────────────────────────────── */
+function resetBewertungsUI(istStern) {
+  document.getElementById('pruef-answer-wrap').classList.remove('visible');
+  document.getElementById('btn-show-answer').style.display = '';
+  document.getElementById('btn-weiter').style.display = 'none';
+  document.getElementById('bewertung-section').style.display = 'none';
+  const vulgos = state.vulgos.length ? state.vulgos : ['Prüfling'];
+  vulgos.forEach(v => { if(state.aktBewertungen) state.aktBewertungen[v] = null; });
+  state.aktBewertungen = {};
+  vulgos.forEach(v => state.aktBewertungen[v] = null);
+  renderBewertungsGrid(vulgos, istStern);
+}
+
+function renderBewertungsGrid(vulgos, istStern) {
+  const grid = document.getElementById('bew-grid');
+  grid.innerHTML = '';
+  for (const v of vulgos) {
+    const row = document.createElement('div');
+    row.className = 'bew-row';
+    row.id = `bew-row-${CSS.escape(v)}`;
+    const nameEl = document.createElement('div');
+    nameEl.className = 'bew-name'; nameEl.title = v; nameEl.textContent = v;
+    row.appendChild(nameEl);
+    const stars = document.createElement('div');
+    stars.className = 'bew-stars';
+    for (let n=1; n<=5; n++) {
+      const btn = document.createElement('button');
+      btn.className = 'bew-star'; btn.textContent = n;
+      btn.dataset.vulgo = v; btn.dataset.note = n;
+      btn.onclick = () => setBewertung(v, n, istStern);
+      stars.appendChild(btn);
+    }
+    row.appendChild(stars);
+    const skip = document.createElement('button');
+    skip.className = 'bew-skip'; skip.textContent = '– n.g.'; skip.title = 'Nicht gestellt';
+    skip.onclick = () => setBewertung(v, null, istStern);
+    row.appendChild(skip);
+    grid.appendChild(row);
+  }
+}
+
+function setBewertung(vulgo, note, istStern) {
+  state.aktBewertungen[vulgo] = note;
+  const rowId = `bew-row-${CSS.escape(vulgo)}`;
+  const row = document.getElementById(rowId);
+  if (!row) return;
+  row.querySelectorAll('.bew-star').forEach(b => {
+    b.className = 'bew-star';
+    if (note !== null && parseInt(b.dataset.note) === note) b.classList.add(`sel-${note}`);
+  });
+  row.querySelector('.bew-skip').classList.toggle('skipped', note === null);
+
+  if (note === null) return; // "nicht gestellt" = kein Score
+
+  const p = state.pruefung;
+  const t = pruefAktivIstCant ? '_canten' : state.pruefThema;
+  const fid = pruefAktivIstCant ? `cant-${pruefAktivCantIdx}` : pruefAktivFrage?.id;
+  const istSternFrage = pruefAktivIstCant
+    ? (pruefAktivCantIdx!==null && state.pruefCantenList[pruefAktivCantIdx]?.pflicht)
+    : (pruefAktivFrage?.wichtigkeit==='★'||(typeof pruefAktivFrage?.wichtigkeit==='object'&&pruefAktivFrage?.wichtigkeit[p]==='★'));
+
+  if (!state.pruefScores[vulgo]) return;
+
+  // Verlauf: Eintrag für diese Frage+Prüfling ersetzen
+  state.pruefScores[vulgo]._verlauf = state.pruefScores[vulgo]._verlauf = state.pruefScores[vulgo]._verlauf.filter(e => e.fid !== fid);
+  state.pruefScores[vulgo]._verlauf.push({
+    fid, thema: t,
+    frage: pruefAktivIstCant ? state.pruefCantenList[pruefAktivCantIdx]?.name : pruefAktivFrage?.frage,
+    art: pruefAktivIstCant ? 'Cant' : pruefAktivFrage?.art,
+    stern: istSternFrage, note
+  });
+
+  // Scores aus Verlauf neu berechnen
+  if (state.pruefScores[vulgo][t]) {
+    const eintraege = state.pruefScores[vulgo]._verlauf.filter(e => e.thema === t);
+    state.pruefScores[vulgo][t].alle = eintraege.map(e => e.note);
+    state.pruefScores[vulgo][t].stern = eintraege.filter(e => e.stern).map(e => e.note);
+  }
+}
+
+/* ── Cant Sidebar ──────────────────────────────────────────────────────── */
 function renderCantSidebar() {
   if (!state.mitCanten) return;
   const list = document.getElementById('cant-list');
   list.innerHTML = '';
   for (let i=0; i<state.pruefCantenList.length; i++) {
     const c = state.pruefCantenList[i];
-    const score = state.pruefScores['_canten'];
-    const done = (score.gezeigt > i); // einfach: schon gezeigt = done
-    const active = state.aktiveCantIdx === i;
+    const active = pruefAktivCantIdx === i;
     const item = document.createElement('button');
-    item.className = `cant-list-item${active?' active':''}${done?' done':''}`;
-    item.innerHTML = `
-      <span>${c.name}${c.pflicht ? ' <span class="cant-pflicht">★</span>' : ''}</span>
-      ${active ? '<button class="cant-skip-btn" onclick="skipCant(event)">↩</button>' : ''}
-    `;
+    item.className = `cant-list-item${active?' active':''}`;
+    item.innerHTML = `<span>${c.name}${c.pflicht?' <span class="cant-pflicht">★</span>':''}</span>
+      ${active?'<button class="cant-skip-btn" onclick="skipCant(event)">↩</button>':''}`;
     item.onclick = () => jumpToCant(i);
     list.appendChild(item);
   }
 }
 
 function jumpToCant(idx) {
-  if (state.aktiveCantIdx === idx) return;
+  pruefAktivCantIdx = idx; pruefAktivIstCant = true; pruefAktivFrage = null;
   const c = state.pruefCantenList[idx];
-  state.aktiveCantIdx = idx;
-  pruefAktivIstCant = true;
-
   document.getElementById('pruef-thema-name').textContent = 'Canten';
   document.getElementById('pruef-block-info').textContent = '';
-
-  const card = document.getElementById('pruef-card');
-  card.className = 'pruef-card cant-card';
+  document.getElementById('pruef-card').className = 'pruef-card cant-card';
   document.getElementById('pruef-card-tag').innerHTML =
-    `<span class="cant-card-label">Cant</span> ${c.pflicht ? '<span class="star">★ Pflicht</span>' : ''}`;
+    `<span class="cant-card-label">Cant</span>${c.pflicht?' <span class="star">★ Pflicht</span>':''}`;
   document.getElementById('pruef-question').textContent = `${c.name} — ${c.strophen}`;
   document.getElementById('pruef-answer').textContent = '';
   document.getElementById('pruef-hinweis').style.display = 'none';
   document.getElementById('pruef-source').textContent = '';
-  document.getElementById('pruef-answer-wrap').classList.remove('visible');
-  document.getElementById('btn-show-answer').style.display = '';
-  document.getElementById('btn-weiter').style.display = 'none';
-
   document.getElementById('themen-wahl').style.display = 'none';
   document.getElementById('pruef-karte-wrap').style.display = 'block';
-
-  // Score
-  const score = state.pruefScores['_canten'];
-  score.gezeigt = Math.max(score.gezeigt, idx+1);
-  score.total++;
-  if (c.pflicht) score.stern++;
-
+  resetBewertungsUI(c.pflicht);
   renderCantSidebar();
 }
 
 function skipCant(e) {
   e.stopPropagation();
-  state.aktiveCantIdx = null;
-  pruefAktivIstCant = false;
+  pruefAktivCantIdx = null; pruefAktivIstCant = false;
   renderCantSidebar();
-  // Zurück zur letzten Frage oder Themenwahl
-  if (state.pruefThema) naechsteFrage();
-  else zeigeThemenWahl();
+  if (state.pruefThema) naechsteFrage(); else zeigeThemenWahl();
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -2073,50 +2047,94 @@ function skipCant(e) {
 ══════════════════════════════════════════════════════════════════════════ */
 function beendenPruefung() {
   document.getElementById('ausw-pruefung-badge').textContent = state.pruefung;
-  const meta = [];
-  if (state.vulgos.length) meta.push(state.vulgos.join(', '));
-  if (state.seed) meta.push(`Seed: ${state.seed}`);
-  document.getElementById('ausw-meta').textContent = meta.join(' · ');
+  document.getElementById('ausw-meta').textContent = state.seed ? `Seed: ${state.seed}` : '';
 
-  const cont = document.getElementById('ausw-themen');
-  cont.innerHTML = '';
+  const vulgos = state.vulgos.length ? state.vulgos : ['Prüfling'];
+  const labels = {Biercomment:'Biercomment',Centralstatuten:'Centralstatuten',
+    Farben_Geschaeftsordnung:'Farben & GO',Geschichte:'Geschichte',
+    SchweizGeschichte:'Schweizer Geschichte',Sektionsstatuten:'Sektionsstatuten',_canten:'Canten'};
 
-  const themenLabels = {
-    Biercomment:'Biercomment', Centralstatuten:'Centralstatuten',
-    Farben_Geschaeftsordnung:'Farben & GO', Geschichte:'Geschichte',
-    SchweizGeschichte:'Schweizer Geschichte', Sektionsstatuten:'Sektionsstatuten',
-    _canten: 'Canten'
-  };
+  const tabsEl = document.getElementById('ausw-tabs');
+  tabsEl.innerHTML = '';
+  const contentEl = document.getElementById('ausw-content');
+  contentEl.innerHTML = '';
 
-  const alleThemen = [...state.gewaehlteThemen, ...(state.mitCanten ? ['_canten'] : [])];
-  for (const t of alleThemen) {
-    const s = state.pruefScores[t];
-    if (!s || s.gezeigt === 0) continue;
-    const label = themenLabels[t] || t;
+  vulgos.forEach((v, vi) => {
+    const tab = document.createElement('button');
+    tab.className = `ausw-tab${vi===0?' active':''}`;
+    tab.textContent = v;
+    tab.onclick = () => {
+      document.querySelectorAll('.ausw-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.ausw-pruefl-section').forEach(s=>s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(`ausw-sec-${vi}`).classList.add('active');
+    };
+    tabsEl.appendChild(tab);
 
-    const totalPct = s.totalMax ? Math.round(s.total / s.totalMax * 100) : 0;
-    const sternPct = s.sternMax ? Math.round(s.stern / s.sternMax * 100) : 0;
+    const sec = document.createElement('div');
+    sec.className = `ausw-pruefl-section${vi===0?' active':''}`;
+    sec.id = `ausw-sec-${vi}`;
 
-    const barClass = (pct) => pct >= 75 ? 'gut' : pct >= 50 ? 'mittel' : 'schlecht';
+    const scores = state.pruefScores[v] || {};
+    const alleThemen = [...state.gewaehlteThemen, ...(state.mitCanten?['_canten']:[])];
+    const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
+    const barCls = r => r>=0.75?'gut':r>=0.5?'mittel':'schlecht';
+    let hatDaten = false;
 
-    const div = document.createElement('div');
-    div.className = 'auswertung-thema';
-    div.innerHTML = `
-      <h3>${label}</h3>
-      <div class="score-row">
-        <span class="score-label">Gesamt</span>
-        <span class="score-val">${s.total} / ${s.totalMax}</span>
-        <div class="score-bar-wrap"><div class="score-bar-fill ${barClass(totalPct)}" style="width:${totalPct}%"></div></div>
-      </div>
-      ${s.sternMax > 0 ? `
-      <div class="score-row">
-        <span class="score-label">★ Pflichtfragen</span>
-        <span class="score-val">${s.stern} / ${s.sternMax}</span>
-        <div class="score-bar-wrap"><div class="score-bar-fill ${barClass(sternPct)}" style="width:${sternPct}%"></div></div>
-      </div>` : ''}
-    `;
-    cont.appendChild(div);
-  }
+    for (const t of alleThemen) {
+      const sc = scores[t];
+      if (!sc || (!sc.alle.length && !sc.stern.length)) continue;
+      hatDaten = true;
+      const div = document.createElement('div');
+      div.className = 'auswertung-thema';
+      let html = `<h3>${labels[t]||t}</h3>`;
+      if (sc.alle.length) {
+        const a=avg(sc.alle); const r=a/5;
+        html+=`<div class="score-row"><span class="score-label">Alle Fragen</span>
+          <span class="score-val">${a.toFixed(2)} / 5</span>
+          <div class="score-bar-wrap"><div class="score-bar-fill ${barCls(r)}" style="width:${Math.round(r*100)}%"></div></div></div>`;
+      }
+      if (sc.stern.length) {
+        const a=avg(sc.stern); const r=a/5;
+        html+=`<div class="score-row"><span class="score-label">★ Pflichtfragen</span>
+          <span class="score-val">${a.toFixed(2)} / 5</span>
+          <div class="score-bar-wrap"><div class="score-bar-fill ${barCls(r)}" style="width:${Math.round(r*100)}%"></div></div></div>`;
+      }
+      div.innerHTML = html;
+      sec.appendChild(div);
+    }
+
+    if (!hatDaten) {
+      sec.innerHTML = '<p style="color:var(--text3);padding:1rem 0">Keine Bewertungen erfasst.</p>';
+    }
+
+    const verlauf = scores._verlauf || [];
+    if (verlauf.length) {
+      const toggleBtn = document.createElement('button');
+      toggleBtn.className = 'verlauf-toggle';
+      let open = false;
+      toggleBtn.textContent = `▾ Verlauf anzeigen (${verlauf.length} Bewertungen)`;
+      const table = document.createElement('table');
+      table.className = 'verlauf-table';
+      table.innerHTML = `<thead><tr><th>#</th><th>Thema</th><th>Art</th><th>★</th><th>Frage</th><th>Note</th></tr></thead>
+        <tbody>${verlauf.map((h,i)=>`<tr>
+          <td style="color:var(--text3)">${i+1}</td>
+          <td>${labels[h.thema]||h.thema}</td>
+          <td>${h.art||'—'}</td>
+          <td>${h.stern?'★':''}</td>
+          <td style="max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${(h.frage||'').replace(/"/g,'')}">${h.frage||''}</td>
+          <td><span class="note-badge note-${h.note}">${h.note}</span></td>
+        </tr>`).join('')}</tbody>`;
+      toggleBtn.onclick = () => {
+        open = !open;
+        table.classList.toggle('visible', open);
+        toggleBtn.textContent = `${open?'▴':'▾'} Verlauf ${open?'ausblenden':'anzeigen'} (${verlauf.length})`;
+      };
+      sec.appendChild(toggleBtn);
+      sec.appendChild(table);
+    }
+    contentEl.appendChild(sec);
+  });
 
   showScreen('screen-auswertung');
 }
