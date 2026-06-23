@@ -913,6 +913,48 @@ input  { font-family: inherit; }
   display: flex;
   gap: .75rem;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   GELERNT-TAB
+══════════════════════════════════════════════════════════════════════════ */
+.sidebar-item.gelernt-tab {
+  color: var(--green);
+  margin-top: .25rem;
+}
+.sidebar-item.gelernt-tab.active {
+  border-left-color: var(--green);
+  color: var(--green);
+}
+.sidebar-item.gelernt-tab .item-count { color: var(--green); opacity: .7; }
+
+.gelernt-themen-filter {
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.gelernt-filter-label {
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  margin-bottom: .4rem;
+}
+.gelernt-filter-grid {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+.gelernt-filter-item {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .78rem;
+  color: var(--text2);
+  cursor: pointer;
+  padding: .15rem 0;
+}
+.gelernt-filter-item input { accent-color: var(--green); cursor: pointer; }
+.gelernt-filter-item:hover { color: var(--text); }
 </style>
 </head>
 <body>
@@ -987,6 +1029,11 @@ input  { font-family: inherit; }
         <div class="sidebar-label">Canten</div>
         <button class="sidebar-item" onclick="setThema('canten')" id="thema-canten">Cantenliste <span class="item-count" id="count-canten"></span></button>
       </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Fortschritt</div>
+        <button class="sidebar-item gelernt-tab" onclick="setThema('gelernt')" id="thema-gelernt">✓ Kann ich schon <span class="item-count" id="count-gelernt"></span></button>
+      </div>
     </nav>
 
     <!-- Karteikarten-Bereich -->
@@ -1038,6 +1085,54 @@ input  { font-family: inherit; }
         <div id="canten-content"></div>
       </div>
     </main>
+
+    <!-- Gelernt-Bereich -->
+    <div id="learn-gelernt-main" style="display:none; flex:1; overflow:hidden; flex-direction:column;">
+      <!-- Themen-Filter oben -->
+      <div class="gelernt-themen-filter">
+        <div class="gelernt-filter-label">Themen filtern</div>
+        <div class="gelernt-filter-grid" id="gelernt-filter-grid">
+          <label class="gelernt-filter-item"><input type="checkbox" value="alle" checked onchange="gelerntFilterAlle(this)"> Alle Themen</label>
+          <label class="gelernt-filter-item"><input type="checkbox" value="Biercomment" checked onchange="updateGelerntKarten()"> Biercomment</label>
+          <label class="gelernt-filter-item"><input type="checkbox" value="Centralstatuten" checked onchange="updateGelerntKarten()"> Centralstatuten</label>
+          <label class="gelernt-filter-item"><input type="checkbox" value="Farben_Geschaeftsordnung" checked onchange="updateGelerntKarten()"> Farben &amp; GO</label>
+          <label class="gelernt-filter-item"><input type="checkbox" value="Geschichte" checked onchange="updateGelerntKarten()"> Geschichte</label>
+          <label class="gelernt-filter-item"><input type="checkbox" value="SchweizGeschichte" checked onchange="updateGelerntKarten()"> Schweizer Geschichte</label>
+          <label class="gelernt-filter-item"><input type="checkbox" value="Sektionsstatuten" checked onchange="updateGelerntKarten()"> Sektionsstatuten</label>
+        </div>
+      </div>
+      <!-- Karteikarten (gleicher Bereich, anderer Container) -->
+      <main class="learn-main" id="learn-gelernt-karten">
+        <div class="card-counter" id="gelernt-counter"></div>
+        <div class="card-wrap" id="gelernt-card-wrap" onclick="flipGelerntCard()">
+          <div class="card-inner" id="gelernt-card-inner">
+            <div class="card-face card-front">
+              <div class="card-tag" id="gelernt-front-tag"></div>
+              <div class="card-question" id="gelernt-question"></div>
+              <div class="card-flip-hint">Klicken zum Umdrehen</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-tag" id="gelernt-back-tag"></div>
+              <div class="card-version-toggle" id="gelernt-version-toggle" style="display:none" onclick="event.stopPropagation()">
+                <button class="version-btn active" onclick="setGelerntVersion('BP')">BP</button>
+                <button class="version-btn" onclick="setGelerntVersion('BFP')">BFP</button>
+              </div>
+              <div class="card-answer" id="gelernt-answer"></div>
+              <div class="card-source" id="gelernt-source"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-controls">
+          <button class="btn-nav" id="gelernt-btn-prev" onclick="navigateGelernt(-1)">←</button>
+          <button class="btn-gelernt done" id="btn-ungelernt" onclick="toggleGelerntCard()" style="background:var(--green);border-color:var(--green);color:#fff">Gelernt ✓</button>
+          <button class="btn-nav" id="gelernt-btn-next" onclick="navigateGelernt(1)">→</button>
+        </div>
+        <div class="empty-state" id="gelernt-empty" style="display:none">
+          <h3>Noch nichts gelernt</h3>
+          <p>Markiere Karten im Lernmodus als „Kann ich ✓" — sie erscheinen dann hier.</p>
+        </div>
+      </main>
+    </div>
   </div>
 </div>
 
@@ -1371,6 +1466,12 @@ function updateSidebarCounts() {
   const cantCount = CANTEN[state.pruefung] ? CANTEN[state.pruefung].length : 0;
   const elCant = document.getElementById('count-canten');
   if (elCant) elCant.textContent = cantCount;
+
+  // Gelernt-Count
+  const gelerntObj = lsGet(`gelernt_${state.pruefung}`, {});
+  const gelerntCount = Object.keys(gelerntObj).filter(id => gelerntObj[id] === true).length;
+  const elGelernt = document.getElementById('count-gelernt');
+  if (elGelernt) elGelernt.textContent = gelerntCount;
 }
 
 function setThema(key) {
@@ -1383,16 +1484,23 @@ function setThema(key) {
   const el = document.getElementById(`thema-${key}`);
   if (el) el.classList.add('active');
 
-  // Gruppe-Bar: bei Canten ausblenden
-  document.getElementById('learn-gruppe-bar').style.display = key === 'canten' ? 'none' : '';
+  // Gruppe-Bar: nur bei Karten sichtbar
+  document.getElementById('learn-gruppe-bar').style.display =
+    (key === 'canten' || key === 'gelernt') ? 'none' : '';
+
+  // Bereiche ein-/ausblenden
+  document.getElementById('learn-karten-main').style.display    = 'none';
+  document.getElementById('learn-canten-main').style.display    = 'none';
+  document.getElementById('learn-gelernt-main').style.display   = 'none';
 
   if (key === 'canten') {
-    document.getElementById('learn-karten-main').style.display = 'none';
     document.getElementById('learn-canten-main').style.display = 'flex';
     renderCantenLern();
+  } else if (key === 'gelernt') {
+    document.getElementById('learn-gelernt-main').style.display = 'flex';
+    updateGelerntKarten();
   } else {
     document.getElementById('learn-karten-main').style.display = 'flex';
-    document.getElementById('learn-canten-main').style.display = 'none';
     rebuildKarten();
   }
 }
@@ -1505,9 +1613,135 @@ function toggleGelernt() {
   const f = state.karten[state.kartenIdx];
   const war = isGelernt(f.id);
   setGelernt(f.id, !war);
+  updateSidebarCounts();
   renderCard();
-  // Nach kurzer Zeit neu mischen damit Gewichtung stimmt
   setTimeout(() => { const idx = state.kartenIdx; rebuildKarten(); state.kartenIdx = Math.min(idx, state.karten.length-1); renderCard(); }, 400);
+}
+
+/* ── Gelernt-Tab ─────────────────────────────────────────────────────────── */
+const gelerntState = { karten: [], idx: 0, isFlipped: false, version: null };
+
+function gelerntFilterAlle(cb) {
+  const checked = cb.checked;
+  document.querySelectorAll('#gelernt-filter-grid input[type=checkbox]').forEach(el => {
+    if (el.value !== 'alle') el.checked = checked;
+  });
+  updateGelerntKarten();
+}
+
+function updateGelerntKarten() {
+  // Sync "Alle"-Checkbox
+  const alleEl = document.querySelector('#gelernt-filter-grid input[value="alle"]');
+  const themaEls = [...document.querySelectorAll('#gelernt-filter-grid input[type=checkbox]')].filter(e => e.value !== 'alle');
+  if (alleEl) alleEl.checked = themaEls.every(e => e.checked);
+
+  // Gewählte Themen
+  const gewaehlte = themaEls.filter(e => e.checked).map(e => e.value);
+
+  // Alle gelernten Fragen aus gewählten Themen sammeln
+  const gelerntObj = lsGet(`gelernt_${state.pruefung}`, {});
+  let karten = [];
+  for (const t of gewaehlte) {
+    const fragen = getFragenFuerThema(t);
+    karten = karten.concat(fragen.filter(f => gelerntObj[f.id] === true));
+  }
+
+  // Mischen
+  for (let i = karten.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [karten[i], karten[j]] = [karten[j], karten[i]];
+  }
+
+  gelerntState.karten = karten;
+  gelerntState.idx = 0;
+  gelerntState.isFlipped = false;
+  gelerntState.version = null;
+  renderGelerntCard();
+}
+
+function renderGelerntCard() {
+  const empty   = document.getElementById('gelernt-empty');
+  const wrap    = document.getElementById('gelernt-card-wrap');
+  const counter = document.getElementById('gelernt-counter');
+  const controls = document.querySelector('#learn-gelernt-karten .card-controls');
+
+  if (!gelerntState.karten.length) {
+    wrap.style.display = 'none';
+    if (controls) controls.style.display = 'none';
+    empty.style.display = 'block';
+    counter.textContent = '';
+    return;
+  }
+
+  wrap.style.display = '';
+  if (controls) controls.style.display = 'flex';
+  empty.style.display = 'none';
+
+  const f = gelerntState.karten[gelerntState.idx];
+  const p = gelerntState.version || state.pruefung;
+  counter.textContent = `${gelerntState.idx + 1} / ${gelerntState.karten.length}  ·  ✓ Alle gelernt`;
+
+  const kontextKey = ['paragraph','artikel','themenbereich','kapitel'].find(k => f[k] !== undefined && f[k] !== '');
+  const kontext = kontextKey ? f[kontextKey] : '';
+  const istStern = f.wichtigkeit === '★' || (typeof f.wichtigkeit === 'object' && f.wichtigkeit[state.pruefung] === '★');
+
+  document.getElementById('gelernt-front-tag').innerHTML =
+    `${f.art}${istStern ? ' <span class="pflicht-star">★ Pflicht</span>' : ''}${kontext ? ' · ' + kontext : ''}`;
+  document.getElementById('gelernt-question').textContent = f.frage;
+
+  const antwortObj = f.antwort;
+  const hatVarianten = typeof antwortObj === 'object' && (antwortObj.BP || antwortObj.BFP);
+  const antwortText = hatVarianten ? (antwortObj[p] || antwortObj.BP || '') : (antwortObj || '');
+
+  const vToggle = document.getElementById('gelernt-version-toggle');
+  vToggle.style.display = hatVarianten ? 'flex' : 'none';
+  if (hatVarianten) {
+    vToggle.querySelectorAll('.version-btn').forEach(b => b.classList.toggle('active', b.textContent === p));
+  }
+
+  document.getElementById('gelernt-back-tag').innerHTML =
+    `Antwort${istStern ? ' <span class="pflicht-star">★</span>' : ''}`;
+  document.getElementById('gelernt-answer').textContent = antwortText;
+  document.getElementById('gelernt-source').textContent = f.quelle ? `Quelle: ${f.quelle}` : '';
+
+  document.getElementById('gelernt-card-inner').classList.toggle('flipped', gelerntState.isFlipped);
+
+  document.getElementById('gelernt-btn-prev').disabled = gelerntState.idx === 0;
+  document.getElementById('gelernt-btn-next').disabled = gelerntState.idx === gelerntState.karten.length - 1;
+}
+
+function flipGelerntCard() {
+  gelerntState.isFlipped = !gelerntState.isFlipped;
+  document.getElementById('gelernt-card-inner').classList.toggle('flipped', gelerntState.isFlipped);
+}
+
+function setGelerntVersion(v) {
+  gelerntState.version = v;
+  renderGelerntCard();
+  gelerntState.isFlipped = true;
+  document.getElementById('gelernt-card-inner').classList.add('flipped');
+}
+
+function navigateGelernt(dir) {
+  const newIdx = gelerntState.idx + dir;
+  if (newIdx < 0 || newIdx >= gelerntState.karten.length) return;
+  gelerntState.idx = newIdx;
+  gelerntState.isFlipped = false;
+  gelerntState.version = null;
+  renderGelerntCard();
+}
+
+function toggleGelerntCard() {
+  if (!gelerntState.karten.length) return;
+  const f = gelerntState.karten[gelerntState.idx];
+  // Als nicht-gelernt markieren und aus der Liste entfernen
+  setGelernt(f.id, false);
+  updateSidebarCounts();
+  gelerntState.karten.splice(gelerntState.idx, 1);
+  gelerntState.idx = Math.min(gelerntState.idx, gelerntState.karten.length - 1);
+  if (gelerntState.idx < 0) gelerntState.idx = 0;
+  gelerntState.isFlipped = false;
+  renderGelerntCard();
 }
 
 /* ── Canten Lernbereich ─────────────────────────────────────────────────── */
