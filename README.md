@@ -2,6 +2,10 @@
 
 Lern- und Prüfungsportal der Zofingia Hochschulsektion St. Gallen.
 
+## Link
+
+https://daraschine.github.io/zhsg-pruefung/
+
 ## Struktur
 
 ```
