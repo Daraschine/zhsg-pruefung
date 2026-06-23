@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Z!HSG Prüfungsportal</title>
+<style>
+/* ── TOKENS ──────────────────────────────────────────────────────────────── */
+:root {
+  --bg:        #0f1117;
+  --surface:   #181c27;
+  --surface2:  #1f2435;
+  --border:    #2a3045;
+  --border2:   #374060;
+  --accent:    #c8a84b;       /* Zofingia gold */
+  --accent2:   #e6c76a;
+  --red:       #c0392b;
+  --green:     #27ae60;
+  --text:      #e8eaf0;
+  --text2:     #9aa0b8;
+  --text3:     #5a6280;
+  --pflicht:   #c8a84b;
+  --radius:    6px;
+  --font:      'Georgia', serif;
+  --mono:      'Courier New', monospace;
+}
+
+/* ── RESET ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.6;
+}
+button { cursor: pointer; font-family: inherit; border: none; }
+input  { font-family: inherit; }
+
+/* ── SCREENS ─────────────────────────────────────────────────────────────── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   START SCREEN
+══════════════════════════════════════════════════════════════════════════ */
+#screen-start {
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+.start-logo {
+  font-size: 3.5rem;
+  color: var(--accent);
+  letter-spacing: .2em;
+  font-style: italic;
+  margin-bottom: .25rem;
+}
+.start-sub {
+  color: var(--text2);
+  font-size: .9rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+.start-cards {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+.mode-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  width: 260px;
+  cursor: pointer;
+  transition: border-color .2s, transform .15s;
+  text-align: left;
+}
+.mode-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.mode-card-icon { font-size: 2rem; margin-bottom: .75rem; }
+.mode-card-title {
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin-bottom: .4rem;
+}
+.mode-card-desc { font-size: .85rem; color: var(--text2); line-height: 1.5; }
+
+/* Prüfung wählen */
+.pruefung-select {
+  display: flex;
+  gap: .75rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.pruefung-btn {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text2);
+  padding: .6rem 2rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: all .15s;
+}
+.pruefung-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface2);
+}
+.start-hint { font-size: .8rem; color: var(--text3); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SHARED TOP BAR
+══════════════════════════════════════════════════════════════════════════ */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: .6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+.topbar-logo {
+  font-style: italic;
+  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.topbar-sep { color: var(--border2); }
+.topbar-mode { color: var(--text2); font-size: .85rem; }
+.topbar-pruefung {
+  background: var(--accent);
+  color: #0f1117;
+  font-size: .75rem;
+  font-weight: bold;
+  padding: .15rem .5rem;
+  border-radius: 3px;
+  letter-spacing: .05em;
+}
+.topbar-right { margin-left: auto; display: flex; gap: .5rem; align-items: center; }
+.btn-small {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: .3rem .8rem;
+  border-radius: var(--radius);
+  font-size: .8rem;
+  transition: all .15s;
+}
+.btn-small:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LERNMODUS
+══════════════════════════════════════════════════════════════════════════ */
+#screen-learn { flex-direction: column; }
+
+.learn-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.learn-sidebar {
+  width: 220px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+.sidebar-section { padding: .75rem 1rem .25rem; }
+.sidebar-label {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  margin-bottom: .4rem;
+}
+.sidebar-item {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text2);
+  text-align: left;
+  padding: .45rem .6rem;
+  border-radius: var(--radius);
+  font-size: .85rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all .12s;
+  position: relative;
+}
+.sidebar-item:hover { background: var(--surface2); color: var(--text); }
+.sidebar-item.active {
+  background: var(--surface2);
+  color: var(--accent);
+  border-left: 2px solid var(--accent);
+}
+.sidebar-item .item-count {
+  position: absolute;
+  right: .6rem;
+  font-size: .7rem;
+  color: var(--text3);
+}
+.sidebar-item.active .item-count { color: var(--accent); opacity: .6; }
+.sidebar-divider { height: 1px; background: var(--border); margin: .5rem 1rem; }
+
+/* Gruppe pills */
+.gruppe-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: .5rem 1.2rem;
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.gruppe-pill {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: .25rem .75rem;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-family: var(--font);
+  transition: all .12s;
+}
+.gruppe-pill:hover { border-color: var(--border2); color: var(--text); }
+.gruppe-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0f1117;
+  font-weight: bold;
+}
+
+/* Learn main */
+.learn-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Karteikarte */
+.card-counter {
+  font-size: .8rem;
+  color: var(--text3);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.card-wrap {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 680px;
+  height: 340px;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+}
+.card-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.4,0,.2,1);
+}
+.card-inner.flipped { transform: rotateY(180deg); }
+.card-face {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-back { transform: rotateY(180deg); background: var(--surface2); }
+.card-tag {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--text3);
+  margin-bottom: .75rem;
+  display: flex;
+  gap: .5rem;
+}
+.card-tag .pflicht-star { color: var(--pflicht); }
+.card-question {
+  font-size: 1.15rem;
+  line-height: 1.55;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.card-flip-hint {
+  text-align: center;
+  font-size: .75rem;
+  color: var(--text3);
+  margin-top: auto;
+}
+.card-answer {
+  font-size: .95rem;
+  line-height: 1.6;
+  flex: 1;
+  overflow-y: auto;
+}
+.card-source {
+  font-size: .72rem;
+  color: var(--text3);
+  margin-top: .75rem;
+  font-style: italic;
+}
+.card-version-toggle {
+  display: flex;
+  gap: .4rem;
+  margin-bottom: .75rem;
+}
+.version-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: .2rem .6rem;
+  border-radius: 4px;
+  font-size: .75rem;
+  transition: all .12s;
+}
+.version-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0f1117;
+}
+
+/* Card controls */
+.card-controls {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  justify-content: center;
+}
+.btn-nav {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: all .12s;
+}
+.btn-nav:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.btn-nav:disabled { opacity: .3; cursor: not-allowed; }
+.btn-gelernt {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: .4rem 1.2rem;
+  border-radius: 20px;
+  font-size: .82rem;
+  transition: all .15s;
+}
+.btn-gelernt.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.btn-gelernt:hover { border-color: var(--green); color: var(--green); }
+.btn-gelernt.done:hover { background: #219a52; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  color: var(--text3);
+  padding: 3rem;
+}
+.empty-state h3 { color: var(--text2); margin-bottom: .5rem; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CANTEN-BEREICH (im Lernmodus)
+══════════════════════════════════════════════════════════════════════════ */
+.canten-main {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+.canten-header {
+  margin-bottom: 1.5rem;
+}
+.canten-header h2 { color: var(--accent); margin-bottom: .25rem; }
+.canten-header p  { font-size: .85rem; color: var(--text2); }
+
+.canten-progress {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: .85rem;
+  color: var(--text2);
+}
+.progress-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width .3s;
+}
+
+.canten-section { margin-bottom: 2rem; }
+.canten-section-title {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--text3);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: .4rem;
+  margin-bottom: .75rem;
+}
+.cant-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .6rem;
+  border-radius: var(--radius);
+  transition: background .1s;
+}
+.cant-row:hover { background: var(--surface2); }
+.cant-checkbox {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--border2);
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+}
+.cant-checkbox.checked {
+  background: var(--green);
+  border-color: var(--green);
+}
+.cant-checkbox.checked::after { content: '✓'; color: #fff; font-size: .75rem; }
+.cant-name { flex: 1; font-size: .9rem; }
+.cant-name.checked { color: var(--text3); text-decoration: line-through; }
+.cant-badge {
+  font-size: .68rem;
+  padding: .1rem .45rem;
+  border-radius: 3px;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.cant-badge.pflicht {
+  background: rgba(200,168,75,.15);
+  color: var(--pflicht);
+  border: 1px solid rgba(200,168,75,.3);
+}
+.cant-badge.strophen {
+  background: var(--surface2);
+  color: var(--text3);
+  border: 1px solid var(--border);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRÜFUNGSMODUS – SETUP
+══════════════════════════════════════════════════════════════════════════ */
+#screen-pruef-setup {
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.setup-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  width: 100%;
+  max-width: 540px;
+}
+.setup-box h2 {
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  letter-spacing: .05em;
+}
+.form-group { margin-bottom: 1.25rem; }
+.form-label {
+  display: block;
+  font-size: .8rem;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: .4rem;
+}
+.form-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: .55rem .8rem;
+  border-radius: var(--radius);
+  font-size: .95rem;
+  transition: border-color .15s;
+}
+.form-input:focus { outline: none; border-color: var(--accent); }
+
+.themen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .4rem;
+}
+.thema-check {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .6rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color .15s;
+  font-size: .85rem;
+  color: var(--text2);
+}
+.thema-check input { accent-color: var(--accent); }
+.thema-check:hover { border-color: var(--border2); }
+.thema-check:has(input:checked) { border-color: var(--accent); color: var(--text); }
+
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: #0f1117;
+  border: none;
+  padding: .7rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-family: var(--font);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background .15s;
+  margin-top: .5rem;
+}
+.btn-primary:hover { background: var(--accent2); }
+.btn-primary:disabled { opacity: .4; cursor: not-allowed; }
+
+.vulgos-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .4rem;
+  min-height: 28px;
+}
+.vulgo-tag {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: .2rem .6rem;
+  border-radius: 20px;
+  font-size: .8rem;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+.vulgo-tag button {
+  background: none;
+  border: none;
+  color: var(--text3);
+  font-size: .9rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRÜFUNGSMODUS – AKTIV
+══════════════════════════════════════════════════════════════════════════ */
+#screen-pruef { flex-direction: column; }
+
+.pruef-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Cant sidebar */
+.cant-sidebar {
+  width: 200px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.cant-sidebar.hidden { display: none; }
+.cant-sidebar-title {
+  padding: .6rem 1rem;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  border-bottom: 1px solid var(--border);
+}
+.cant-list { flex: 1; overflow-y: auto; padding: .4rem; }
+.cant-list-item {
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text2);
+  text-align: left;
+  padding: .35rem .6rem;
+  border-radius: 4px;
+  font-size: .78rem;
+  font-family: var(--font);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem;
+  transition: all .1s;
+  margin-bottom: 2px;
+}
+.cant-list-item:hover { background: var(--surface2); color: var(--text); }
+.cant-list-item.active {
+  background: rgba(200,168,75,.12);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.cant-list-item.done {
+  color: var(--text3);
+  text-decoration: line-through;
+}
+.cant-list-item .cant-pflicht { color: var(--pflicht); font-size: .65rem; }
+.cant-skip-btn {
+  background: none;
+  border: none;
+  color: var(--text3);
+  font-size: .7rem;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0 .2rem;
+}
+.cant-skip-btn:hover { color: var(--accent); }
+.cant-sidebar-hint {
+  padding: .5rem .75rem;
+  font-size: .68rem;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* Prüfung Hauptbereich */
+.pruef-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.pruef-thema-bar {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.pruef-thema-label {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+}
+.pruef-thema-name {
+  color: var(--accent);
+  font-size: .9rem;
+}
+.pruef-block-info {
+  margin-left: auto;
+  font-size: .75rem;
+  color: var(--text3);
+}
+
+/* Frage-Karte im Prüfungsmodus */
+.pruef-card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.pruef-card-tag {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  margin-bottom: .75rem;
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+.pruef-card-tag .star { color: var(--pflicht); }
+.pruef-question {
+  font-size: 1.15rem;
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+}
+.pruef-answer-wrap { display: none; }
+.pruef-answer-wrap.visible { display: block; }
+.pruef-answer-label {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  margin-bottom: .5rem;
+}
+.pruef-answer {
+  font-size: .95rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: .75rem;
+}
+.pruef-hinweis {
+  font-size: .82rem;
+  color: var(--text2);
+  background: rgba(200,168,75,.07);
+  border-left: 2px solid var(--accent);
+  padding: .5rem .75rem;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: .5rem;
+}
+.pruef-source {
+  font-size: .72rem;
+  color: var(--text3);
+  font-style: italic;
+}
+
+.pruef-controls {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.btn-show-answer {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: .55rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: .9rem;
+  font-family: var(--font);
+  transition: all .15s;
+}
+.btn-show-answer:hover { border-color: var(--accent); color: var(--accent); }
+.btn-weiter {
+  background: var(--accent);
+  color: #0f1117;
+  padding: .55rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: .9rem;
+  font-weight: bold;
+  font-family: var(--font);
+  transition: background .15s;
+}
+.btn-weiter:hover { background: var(--accent2); }
+
+/* Themenwahl nach 5er-Block */
+.themen-wahl {
+  width: 100%;
+  max-width: 700px;
+}
+.themen-wahl h3 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+.themen-wahl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: .6rem;
+}
+.themen-wahl-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: .7rem 1rem;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: .85rem;
+  text-align: left;
+  transition: all .15s;
+  cursor: pointer;
+}
+.themen-wahl-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.themen-wahl-btn:disabled { opacity: .35; cursor: not-allowed; }
+.themen-wahl-btn .tw-count { font-size: .72rem; color: var(--text3); display: block; margin-top: .2rem; }
+.themen-wahl-btn.fertig { border-color: var(--green); color: var(--green); }
+
+/* Cant-Karte im Prüfungsmodus */
+.pruef-card.cant-card { border-color: rgba(200,168,75,.4); }
+.cant-card-label {
+  display: inline-block;
+  background: rgba(200,168,75,.15);
+  color: var(--accent);
+  font-size: .7rem;
+  padding: .15rem .5rem;
+  border-radius: 3px;
+  margin-bottom: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   AUSWERTUNG
+══════════════════════════════════════════════════════════════════════════ */
+#screen-auswertung {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem;
+  overflow-y: auto;
+}
+.auswertung-box {
+  width: 100%;
+  max-width: 680px;
+}
+.auswertung-box h2 {
+  color: var(--accent);
+  font-size: 1.3rem;
+  margin-bottom: .25rem;
+}
+.auswertung-meta {
+  font-size: .8rem;
+  color: var(--text3);
+  margin-bottom: 2rem;
+}
+.auswertung-thema {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.auswertung-thema h3 {
+  font-size: .85rem;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 1rem;
+}
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .6rem;
+  font-size: .88rem;
+}
+.score-label { color: var(--text2); min-width: 140px; }
+.score-val { color: var(--text); font-size: 1.1rem; min-width: 60px; }
+.score-bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.score-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width .4s;
+}
+.score-bar-fill.gut    { background: var(--green); }
+.score-bar-fill.mittel { background: var(--accent); }
+.score-bar-fill.schlecht { background: var(--red); }
+
+.auswertung-neu {
+  margin-top: 2rem;
+  display: flex;
+  gap: .75rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ START ══════════════════════════════════════════════════════════════ -->
+<div id="screen-start" class="screen active">
+  <div class="start-logo">Z!HSG</div>
+  <div class="start-sub">Zofingia Hochschulsektion St. Gallen</div>
+
+  <div class="pruefung-select">
+    <button class="pruefung-btn active" onclick="setPruefung('BP')">BP</button>
+    <button class="pruefung-btn" onclick="setPruefung('BFP')">BFP</button>
+  </div>
+  <div class="start-hint" style="margin-bottom:2rem">Burschenprüfung &nbsp;·&nbsp; Brandfuxenprüfung</div>
+
+  <div class="start-cards">
+    <div class="mode-card" onclick="startLernmodus()">
+      <div class="mode-card-icon">📖</div>
+      <div class="mode-card-title">Lernmodus</div>
+      <div class="mode-card-desc">Karteikarten, Canten-Checkliste und Fortschritt-Tracking für die Prüfungsvorbereitung.</div>
+    </div>
+    <div class="mode-card" onclick="startPruefSetup()">
+      <div class="mode-card-icon">🎓</div>
+      <div class="mode-card-title">Prüfungsmodus</div>
+      <div class="mode-card-desc">Prüfungsunterstützung für den Prüfer mit Fragen-Blöcken, Cant-Sidebar und Auswertung.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LERNMODUS ══════════════════════════════════════════════════════════ -->
+<div id="screen-learn" class="screen">
+  <div class="topbar">
+    <span class="topbar-logo">Z!HSG</span>
+    <span class="topbar-sep">·</span>
+    <span class="topbar-mode">Lernmodus</span>
+    <span class="topbar-pruefung" id="learn-pruefung-badge">BP</span>
+    <div class="topbar-right">
+      <button class="btn-small" onclick="showScreen('screen-start')">← Zurück</button>
+    </div>
+  </div>
+
+  <!-- Gruppen-Bar -->
+  <div class="gruppe-bar" id="learn-gruppe-bar">
+    <button class="gruppe-pill active" onclick="setGruppe('alle')">Alles</button>
+    <button class="gruppe-pill" onclick="setGruppe('pflicht-auswendig')">★ Pflicht Auswendig</button>
+    <button class="gruppe-pill" onclick="setGruppe('pflicht-verstaendnis')">★ Pflicht Verständnis</button>
+    <button class="gruppe-pill" onclick="setGruppe('auswendig')">Auswendig</button>
+    <button class="gruppe-pill" onclick="setGruppe('verstaendnis')">Verständnis</button>
+  </div>
+
+  <div class="learn-layout">
+    <!-- Sidebar -->
+    <nav class="learn-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Thema</div>
+        <button class="sidebar-item active" onclick="setThema('alle')" id="thema-alle">
+          Alle Themen <span class="item-count" id="count-alle"></span>
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Fragen</div>
+        <button class="sidebar-item" onclick="setThema('Biercomment')" id="thema-Biercomment">Biercomment <span class="item-count" id="count-Biercomment"></span></button>
+        <button class="sidebar-item" onclick="setThema('Centralstatuten')" id="thema-Centralstatuten">Centralstatuten <span class="item-count" id="count-Centralstatuten"></span></button>
+        <button class="sidebar-item" onclick="setThema('Farben_Geschaeftsordnung')" id="thema-Farben_Geschaeftsordnung">Farben &amp; GO <span class="item-count" id="count-Farben_Geschaeftsordnung"></span></button>
+        <button class="sidebar-item" onclick="setThema('Geschichte')" id="thema-Geschichte">Geschichte <span class="item-count" id="count-Geschichte"></span></button>
+        <button class="sidebar-item" onclick="setThema('SchweizGeschichte')" id="thema-SchweizGeschichte">Schweizer Geschichte <span class="item-count" id="count-SchweizGeschichte"></span></button>
+        <button class="sidebar-item" onclick="setThema('Sektionsstatuten')" id="thema-Sektionsstatuten">Sektionsstatuten <span class="item-count" id="count-Sektionsstatuten"></span></button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Canten</div>
+        <button class="sidebar-item" onclick="setThema('canten')" id="thema-canten">Cantenliste <span class="item-count" id="count-canten"></span></button>
+      </div>
+    </nav>
+
+    <!-- Karteikarten-Bereich -->
+    <main class="learn-main" id="learn-karten-main">
+      <div class="card-counter" id="card-counter"></div>
+      <div class="card-wrap" id="card-wrap" onclick="flipCard()">
+        <div class="card-inner" id="card-inner">
+          <div class="card-face card-front">
+            <div class="card-tag" id="card-front-tag"></div>
+            <div class="card-question" id="card-question"></div>
+            <div class="card-flip-hint">Klicken zum Umdrehen</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-tag" id="card-back-tag"></div>
+            <div class="card-version-toggle" id="card-version-toggle" style="display:none" onclick="event.stopPropagation()">
+              <button class="version-btn active" onclick="setCardVersion('BP')">BP</button>
+              <button class="version-btn" onclick="setCardVersion('BFP')">BFP</button>
+            </div>
+            <div class="card-answer" id="card-answer"></div>
+            <div class="card-source" id="card-source"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-controls">
+        <button class="btn-nav" id="btn-prev" onclick="navigateCard(-1)">←</button>
+        <button class="btn-gelernt" id="btn-gelernt" onclick="toggleGelernt()">Kann ich ✓</button>
+        <button class="btn-nav" id="btn-next" onclick="navigateCard(1)">→</button>
+      </div>
+      <div class="empty-state" id="learn-empty" style="display:none">
+        <h3>Keine Karten</h3>
+        <p>Für diese Auswahl gibt es keine Fragen.</p>
+      </div>
+    </main>
+
+    <!-- Canten-Bereich -->
+    <main class="learn-main" id="learn-canten-main" style="display:none; align-items:flex-start; justify-content:flex-start;">
+      <div class="canten-main">
+        <div class="canten-header">
+          <h2>Cantenliste</h2>
+          <p id="canten-subtitle"></p>
+        </div>
+        <div class="canten-progress">
+          <span id="canten-progress-text">0 / 0 gelernt</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="canten-progress-bar" style="width:0%"></div>
+          </div>
+          <button class="btn-small" onclick="resetCantenProgress()">Reset</button>
+        </div>
+        <div id="canten-content"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══ PRÜFUNG SETUP ══════════════════════════════════════════════════════ -->
+<div id="screen-pruef-setup" class="screen">
+  <div class="topbar">
+    <span class="topbar-logo">Z!HSG</span>
+    <span class="topbar-sep">·</span>
+    <span class="topbar-mode">Prüfungsmodus</span>
+    <span class="topbar-pruefung" id="setup-pruefung-badge">BP</span>
+    <div class="topbar-right">
+      <button class="btn-small" onclick="showScreen('screen-start')">← Zurück</button>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:2rem">
+  <div class="setup-box">
+    <h2>Prüfungssetup</h2>
+
+    <div class="form-group">
+      <label class="form-label">Vulgos der Prüflinge</label>
+      <input class="form-input" id="vulgo-input" type="text" placeholder="Vulgo eingeben + Enter"
+        onkeydown="addVulgo(event)">
+      <div class="vulgos-tags" id="vulgos-tags"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Seed (für reproduzierbare Reihenfolge)</label>
+      <input class="form-input" id="seed-input" type="text" placeholder="z.B. FS25">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Zu prüfende Themen</label>
+      <div class="themen-grid" id="setup-themen-grid">
+        <label class="thema-check"><input type="checkbox" value="Biercomment" checked> Biercomment</label>
+        <label class="thema-check"><input type="checkbox" value="Centralstatuten" checked> Centralstatuten</label>
+        <label class="thema-check"><input type="checkbox" value="Farben_Geschaeftsordnung" checked> Farben &amp; GO</label>
+        <label class="thema-check"><input type="checkbox" value="Geschichte" checked> Geschichte</label>
+        <label class="thema-check"><input type="checkbox" value="SchweizGeschichte" checked> Schweizer Geschichte</label>
+        <label class="thema-check"><input type="checkbox" value="Sektionsstatuten" checked> Sektionsstatuten</label>
+        <label class="thema-check"><input type="checkbox" value="canten" checked> Canten (Sidebar)</label>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startPruefung()">Prüfung starten →</button>
+  </div>
+  </div>
+</div>
+
+<!-- ══ PRÜFUNGSMODUS AKTIV ════════════════════════════════════════════════ -->
+<div id="screen-pruef" class="screen">
+  <div class="topbar">
+    <span class="topbar-logo">Z!HSG</span>
+    <span class="topbar-sep">·</span>
+    <span class="topbar-mode">Prüfung</span>
+    <span class="topbar-pruefung" id="pruef-pruefung-badge">BP</span>
+    <span class="topbar-sep" id="pruef-vulgos-bar" style="color:var(--text2);font-size:.85rem"></span>
+    <div class="topbar-right">
+      <button class="btn-small" onclick="beendenPruefung()">Auswertung →</button>
+    </div>
+  </div>
+
+  <div class="pruef-layout">
+    <!-- Cant Sidebar -->
+    <div class="cant-sidebar" id="cant-sidebar">
+      <div class="cant-sidebar-title">Canten</div>
+      <div class="cant-list" id="cant-list"></div>
+      <div class="cant-sidebar-hint">Klick → sofort prüfen &nbsp;·&nbsp; ↩ = überspringen</div>
+    </div>
+
+    <!-- Main -->
+    <div class="pruef-main">
+      <!-- Thema-Bar -->
+      <div class="pruef-thema-bar">
+        <span class="pruef-thema-label">Thema:</span>
+        <span class="pruef-thema-name" id="pruef-thema-name">—</span>
+        <span class="pruef-block-info" id="pruef-block-info"></span>
+      </div>
+
+      <!-- Frage-/Cant-Karte -->
+      <div id="pruef-karte-wrap" style="width:100%;max-width:700px">
+        <div class="pruef-card" id="pruef-card">
+          <div class="pruef-card-tag" id="pruef-card-tag"></div>
+          <div class="pruef-question" id="pruef-question"></div>
+          <div class="pruef-answer-wrap" id="pruef-answer-wrap">
+            <div class="pruef-answer-label">Antwort</div>
+            <div class="pruef-answer" id="pruef-answer"></div>
+            <div class="pruef-hinweis" id="pruef-hinweis" style="display:none"></div>
+            <div class="pruef-source" id="pruef-source"></div>
+          </div>
+        </div>
+        <div class="pruef-controls" id="pruef-controls">
+          <button class="btn-show-answer" id="btn-show-answer" onclick="showAnswer()">Antwort zeigen</button>
+          <button class="btn-weiter" id="btn-weiter" onclick="naechsteFrage()" style="display:none">Weiter →</button>
+        </div>
+      </div>
+
+      <!-- Themenwahl nach Block -->
+      <div class="themen-wahl" id="themen-wahl" style="display:none">
+        <h3>Welches Thema als nächstes?</h3>
+        <div class="themen-wahl-grid" id="themen-wahl-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUSWERTUNG ══════════════════════════════════════════════════════════ -->
+<div id="screen-auswertung" class="screen">
+  <div class="topbar">
+    <span class="topbar-logo">Z!HSG</span>
+    <span class="topbar-sep">·</span>
+    <span class="topbar-mode">Auswertung</span>
+    <span class="topbar-pruefung" id="ausw-pruefung-badge">BP</span>
+  </div>
+  <div style="flex:1;display:flex;justify-content:center;padding:2rem;overflow-y:auto">
+  <div class="auswertung-box">
+    <h2>Prüfungsauswertung</h2>
+    <div class="auswertung-meta" id="ausw-meta"></div>
+    <div id="ausw-themen"></div>
+    <div class="auswertung-neu">
+      <button class="btn-primary" style="max-width:220px" onclick="showScreen('screen-start')">Neue Prüfung</button>
+    </div>
+  </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════════
+   STATE & DATA
+══════════════════════════════════════════════════════════════════════════ */
+let DATA = null;          // BP&BFP_Fragen.json
+let CANTEN = {BP:[], BFP:[]};  // parsed canten
+
+const state = {
+  pruefung: 'BP',
+  // Lernmodus
+  thema: 'alle',
+  gruppe: 'alle',
+  karten: [],
+  kartenIdx: 0,
+  isFlipped: false,
+  cardVersion: null,   // null = pruefung, 'BP' or 'BFP' override
+  // Prüfungsmodus
+  vulgos: [],
+  seed: '',
+  gewaehlteThemen: [],
+  mitCanten: true,
+  pruefKarten: {},     // { thema: [fragen] }
+  pruefCantenList: [], // [{name, pflicht, strophen}]
+  pruefThema: null,
+  blockCount: 0,
+  blockIdx: 0,
+  aktiveCantIdx: null,
+  pruefScores: {},     // { thema: {total:n, stern:n, totalMax:n, sternMax:n} }
+};
+
+/* ── LocalStorage helpers ──────────────────────────────────────────────── */
+function lsKey(k) { return `zhsg_${k}`; }
+function lsGet(k, def) { try { const v=localStorage.getItem(lsKey(k)); return v===null?def:JSON.parse(v); } catch(e){return def;} }
+function lsSet(k, v) { try { localStorage.setItem(lsKey(k), JSON.stringify(v)); } catch(e){} }
+
+function isGelernt(id) { return lsGet(`gelernt_${state.pruefung}`, {})[id] === true; }
+function setGelernt(id, val) {
+  const g = lsGet(`gelernt_${state.pruefung}`, {});
+  if (val) g[id] = true; else delete g[id];
+  lsSet(`gelernt_${state.pruefung}`, g);
+}
+function isCanteGelernt(name) { return lsGet(`cant_${state.pruefung}`, {})[name] === true; }
+function setCanteGelernt(name, val) {
+  const g = lsGet(`cant_${state.pruefung}`, {});
+  if (val) g[name] = true; else delete g[name];
+  lsSet(`cant_${state.pruefung}`, g);
+}
+
+/* ── Simple seeded RNG (mulberry32) ───────────────────────────────────── */
+function seedRng(seed) {
+  let h = 0;
+  for (let i=0; i<seed.length; i++) { h = Math.imul(31, h) + seed.charCodeAt(i) | 0; }
+  return function() {
+    h |= 0; h = h + 0x6D2B79F5 | 0;
+    let t = Math.imul(h ^ h >>> 15, 1 | h);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rng) {
+  const a = [...arr];
+  for (let i=a.length-1;i>0;i--) {
+    const j = Math.floor(rng() * (i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+/* ── Gewichtete zufällige Auswahl für Lernmodus ──────────────────────── */
+function weightedShuffle(karten) {
+  // Nicht gelernte bekommen 3x Gewicht, gelernte 1x
+  const weighted = [];
+  for (const k of karten) {
+    const w = isGelernt(k.id) ? 1 : 3;
+    for (let i=0;i<w;i++) weighted.push(k);
+  }
+  // Fisher-Yates mit Math.random
+  for (let i=weighted.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [weighted[i],weighted[j]] = [weighted[j],weighted[i]];
+  }
+  // Deduplizieren, Reihenfolge beibehalten
+  const seen = new Set();
+  const result = [];
+  for (const k of weighted) {
+    if (!seen.has(k.id)) { seen.add(k.id); result.push(k); }
+  }
+  return result;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   INIT / DATEN LADEN
+══════════════════════════════════════════════════════════════════════════ */
+async function loadData() {
+  const [fragenRes, bpRes, bfpRes] = await Promise.all([
+    fetch('data/BP&BFP_Fragen.json'),
+    fetch('data/Cantenliste_BP.txt'),
+    fetch('data/Cantenliste_BFP.txt'),
+  ]);
+  DATA = await fragenRes.json();
+  CANTEN.BP  = parseCantenliste(await bpRes.text(), 'BP');
+  CANTEN.BFP = parseCantenliste(await bfpRes.text(), 'BFP');
+}
+
+function parseCantenliste(text, typ) {
+  const lines = text.split('\n');
+  const canten = [];
+  let section = '';
+  for (const raw of lines) {
+    const line = raw.trim();
+    // Abschnitt-Titel
+    if (line.startsWith('===') && line.endsWith('===')) {
+      const m = line.replace(/=/g,'').trim();
+      if (m && !m.includes('CANTENLISTE') && !m.includes('LEGENDE')) section = m;
+      continue;
+    }
+    if (!line || line.startsWith('---') || line.startsWith('[*]') === false && !line.startsWith('[') ) continue;
+
+    // BP-Format: [*][ALLE] Name / [*][1] Name / [ALLE] Name / [1] Name
+    // BFP-Format: [+] Name / [ ] Name
+    let pflicht = false, strophen = 'erste Strophe', name = '';
+
+    if (typ === 'BP') {
+      if (!line.startsWith('[')) continue;
+      pflicht = line.includes('[*]');
+      if (line.includes('[ALLE]')) strophen = 'alle Strophen';
+      // Name = alles nach den Badges
+      name = line.replace(/\[\*\]|\[ALLE\]|\[1\]/g,'').trim();
+      // Klammern entfernen
+      name = name.replace(/^\s+/,'');
+    } else {
+      if (!line.startsWith('[')) continue;
+      pflicht = line.startsWith('[+]');
+      name = line.replace(/^\[.\]\s*/,'').trim();
+      strophen = pflicht ? 'komplett auswendig' : 'mit Prügel';
+    }
+    if (name && name.length > 1) {
+      canten.push({ name, pflicht, strophen, section });
+    }
+  }
+  return canten;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SCREENS
+══════════════════════════════════════════════════════════════════════════ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function setPruefung(p) {
+  state.pruefung = p;
+  document.querySelectorAll('.pruefung-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim() === p);
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LERNMODUS
+══════════════════════════════════════════════════════════════════════════ */
+function startLernmodus() {
+  document.getElementById('learn-pruefung-badge').textContent = state.pruefung;
+  showScreen('screen-learn');
+  updateSidebarCounts();
+  setThema('alle');
+}
+
+function getFragenFuerThema(themaKey) {
+  if (!DATA) return [];
+  const p = state.pruefung;
+  if (themaKey === 'alle') {
+    let all = [];
+    for (const k of Object.keys(DATA.themen)) {
+      all = all.concat(DATA.themen[k].fragen.filter(f => f.pruefungen.includes(p)));
+    }
+    return all;
+  }
+  const t = DATA.themen[themaKey];
+  if (!t) return [];
+  return t.fragen.filter(f => f.pruefungen.includes(p));
+}
+
+function filterGruppe(fragen, gruppe) {
+  if (gruppe === 'alle') return fragen;
+  const istStern = f => f.wichtigkeit === '★' ||
+    (typeof f.wichtigkeit === 'object' && f.wichtigkeit[state.pruefung] === '★');
+  if (gruppe === 'pflicht-auswendig')    return fragen.filter(f => istStern(f) && f.art === 'Auswendig');
+  if (gruppe === 'pflicht-verstaendnis') return fragen.filter(f => istStern(f) && f.art === 'Verständnis');
+  if (gruppe === 'auswendig')            return fragen.filter(f => !istStern(f) && f.art === 'Auswendig');
+  if (gruppe === 'verstaendnis')         return fragen.filter(f => !istStern(f) && f.art === 'Verständnis');
+  return fragen;
+}
+
+function updateSidebarCounts() {
+  const themen = ['Biercomment','Centralstatuten','Farben_Geschaeftsordnung','Geschichte','SchweizGeschichte','Sektionsstatuten'];
+  let total = 0;
+  for (const t of themen) {
+    const n = getFragenFuerThema(t).length;
+    total += n;
+    const el = document.getElementById(`count-${t}`);
+    if (el) el.textContent = n;
+  }
+  const elAlle = document.getElementById('count-alle');
+  if (elAlle) elAlle.textContent = total;
+  const cantCount = CANTEN[state.pruefung] ? CANTEN[state.pruefung].length : 0;
+  const elCant = document.getElementById('count-canten');
+  if (elCant) elCant.textContent = cantCount;
+}
+
+function setThema(key) {
+  state.thema = key;
+  state.isFlipped = false;
+  state.cardVersion = null;
+
+  // Sidebar aktiv markieren
+  document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById(`thema-${key}`);
+  if (el) el.classList.add('active');
+
+  // Gruppe-Bar: bei Canten ausblenden
+  document.getElementById('learn-gruppe-bar').style.display = key === 'canten' ? 'none' : '';
+
+  if (key === 'canten') {
+    document.getElementById('learn-karten-main').style.display = 'none';
+    document.getElementById('learn-canten-main').style.display = 'flex';
+    renderCantenLern();
+  } else {
+    document.getElementById('learn-karten-main').style.display = 'flex';
+    document.getElementById('learn-canten-main').style.display = 'none';
+    rebuildKarten();
+  }
+}
+
+function setGruppe(gruppe) {
+  state.gruppe = gruppe;
+  state.isFlipped = false;
+  document.querySelectorAll('.gruppe-pill').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  rebuildKarten();
+}
+
+function rebuildKarten() {
+  let fragen = getFragenFuerThema(state.thema);
+  fragen = filterGruppe(fragen, state.gruppe);
+  state.karten = weightedShuffle(fragen);
+  state.kartenIdx = 0;
+  state.isFlipped = false;
+  renderCard();
+}
+
+function renderCard() {
+  const empty  = document.getElementById('learn-empty');
+  const wrap   = document.getElementById('card-wrap');
+  const counter = document.getElementById('card-counter');
+
+  if (!state.karten.length) {
+    wrap.style.display = 'none';
+    document.querySelector('.card-controls').style.display = 'none';
+    empty.style.display = 'block';
+    counter.textContent = '';
+    return;
+  }
+  wrap.style.display = '';
+  document.querySelector('.card-controls').style.display = 'flex';
+  empty.style.display = 'none';
+
+  const f = state.karten[state.kartenIdx];
+  const p = state.cardVersion || state.pruefung;
+  const total = state.karten.length;
+  const gelerntCount = state.karten.filter(k => isGelernt(k.id)).length;
+
+  counter.textContent = `${state.kartenIdx + 1} / ${total}  ·  ${gelerntCount} gelernt`;
+
+  // Kontext-Key ermitteln
+  const kontextKey = ['paragraph','artikel','themenbereich','kapitel'].find(k => f[k] !== undefined && f[k] !== '');
+  const kontext = kontextKey ? f[kontextKey] : '';
+  const istStern = f.wichtigkeit === '★' || (typeof f.wichtigkeit === 'object' && f.wichtigkeit[state.pruefung] === '★');
+
+  // Vorderseite
+  document.getElementById('card-front-tag').innerHTML =
+    `${f.art}${istStern ? ' <span class="pflicht-star">★ Pflicht</span>' : ''}${kontext ? ' · ' + kontext : ''}`;
+  document.getElementById('card-question').textContent = f.frage;
+
+  // Rückseite
+  const antwortObj = f.antwort;
+  const hatVarianten = typeof antwortObj === 'object' && (antwortObj.BP || antwortObj.BFP);
+  const antwortText = hatVarianten ? (antwortObj[p] || antwortObj.BP || '') : (antwortObj || '');
+
+  const versionToggle = document.getElementById('card-version-toggle');
+  versionToggle.style.display = hatVarianten ? 'flex' : 'none';
+  if (hatVarianten) {
+    versionToggle.querySelectorAll('.version-btn').forEach(b => {
+      b.classList.toggle('active', b.textContent === p);
+    });
+  }
+
+  document.getElementById('card-back-tag').innerHTML =
+    `Antwort${istStern ? ' <span class="pflicht-star">★</span>' : ''}`;
+  document.getElementById('card-answer').textContent = antwortText;
+  document.getElementById('card-source').textContent = f.quelle ? `Quelle: ${f.quelle}` : '';
+
+  // Flip-Zustand
+  document.getElementById('card-inner').classList.toggle('flipped', state.isFlipped);
+
+  // Gelernt-Button
+  const btn = document.getElementById('btn-gelernt');
+  const gelernt = isGelernt(f.id);
+  btn.textContent = gelernt ? 'Gelernt ✓' : 'Kann ich ✓';
+  btn.classList.toggle('done', gelernt);
+
+  // Nav-Buttons
+  document.getElementById('btn-prev').disabled = state.kartenIdx === 0;
+  document.getElementById('btn-next').disabled = state.kartenIdx === state.karten.length - 1;
+}
+
+function flipCard() {
+  state.isFlipped = !state.isFlipped;
+  document.getElementById('card-inner').classList.toggle('flipped', state.isFlipped);
+}
+
+function setCardVersion(v) {
+  state.cardVersion = v;
+  renderCard();
+  state.isFlipped = true;
+  document.getElementById('card-inner').classList.add('flipped');
+}
+
+function navigateCard(dir) {
+  const newIdx = state.kartenIdx + dir;
+  if (newIdx < 0 || newIdx >= state.karten.length) return;
+  state.kartenIdx = newIdx;
+  state.isFlipped = false;
+  state.cardVersion = null;
+  renderCard();
+}
+
+function toggleGelernt() {
+  if (!state.karten.length) return;
+  const f = state.karten[state.kartenIdx];
+  const war = isGelernt(f.id);
+  setGelernt(f.id, !war);
+  renderCard();
+  // Nach kurzer Zeit neu mischen damit Gewichtung stimmt
+  setTimeout(() => { const idx = state.kartenIdx; rebuildKarten(); state.kartenIdx = Math.min(idx, state.karten.length-1); renderCard(); }, 400);
+}
+
+/* ── Canten Lernbereich ─────────────────────────────────────────────────── */
+function renderCantenLern() {
+  const canten = CANTEN[state.pruefung];
+  const subtitle = document.getElementById('canten-subtitle');
+  subtitle.textContent = `${state.pruefung === 'BP' ? 'Burschenprüfung' : 'Brandfuxenprüfung'} · ${canten.length} Canten`;
+
+  updateCantenProgress();
+
+  const content = document.getElementById('canten-content');
+  // Nach Sektion gruppieren
+  const sections = {};
+  for (const c of canten) {
+    if (!sections[c.section]) sections[c.section] = [];
+    sections[c.section].push(c);
+  }
+  content.innerHTML = '';
+  for (const [sec, items] of Object.entries(sections)) {
+    const div = document.createElement('div');
+    div.className = 'canten-section';
+    div.innerHTML = `<div class="canten-section-title">${sec}</div>`;
+    for (const c of items) {
+      const row = document.createElement('div');
+      row.className = 'cant-row';
+      const checked = isCanteGelernt(c.name);
+      row.innerHTML = `
+        <div class="cant-checkbox ${checked ? 'checked' : ''}" onclick="toggleCanteLern('${c.name.replace(/'/g,"\\'")}', this)"></div>
+        <span class="cant-name ${checked ? 'checked' : ''}">${c.name}</span>
+        ${c.pflicht ? '<span class="cant-badge pflicht">Pflicht</span>' : ''}
+        <span class="cant-badge strophen">${c.strophen}</span>
+      `;
+      div.appendChild(row);
+    }
+    content.appendChild(div);
+  }
+}
+
+function toggleCanteLern(name, checkEl) {
+  const war = isCanteGelernt(name);
+  setCanteGelernt(name, !war);
+  checkEl.classList.toggle('checked', !war);
+  const nameEl = checkEl.nextElementSibling;
+  nameEl.classList.toggle('checked', !war);
+  updateCantenProgress();
+}
+
+function updateCantenProgress() {
+  const canten = CANTEN[state.pruefung];
+  const count = canten.filter(c => isCanteGelernt(c.name)).length;
+  const total = canten.length;
+  document.getElementById('canten-progress-text').textContent = `${count} / ${total} gelernt`;
+  document.getElementById('canten-progress-bar').style.width = total ? `${count/total*100}%` : '0%';
+}
+
+function resetCantenProgress() {
+  if (!confirm('Canten-Fortschritt zurücksetzen?')) return;
+  lsSet(`cant_${state.pruefung}`, {});
+  renderCantenLern();
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRÜFUNGSMODUS SETUP
+══════════════════════════════════════════════════════════════════════════ */
+function startPruefSetup() {
+  document.getElementById('setup-pruefung-badge').textContent = state.pruefung;
+  showScreen('screen-pruef-setup');
+}
+
+function addVulgo(e) {
+  if (e.key !== 'Enter') return;
+  const input = document.getElementById('vulgo-input');
+  const val = input.value.trim();
+  if (!val) return;
+  state.vulgos.push(val);
+  input.value = '';
+  renderVulgos();
+}
+
+function removeVulgo(i) {
+  state.vulgos.splice(i, 1);
+  renderVulgos();
+}
+
+function renderVulgos() {
+  const cont = document.getElementById('vulgos-tags');
+  cont.innerHTML = state.vulgos.map((v,i) =>
+    `<span class="vulgo-tag">${v} <button onclick="removeVulgo(${i})">×</button></span>`
+  ).join('');
+}
+
+function startPruefung() {
+  const seed = document.getElementById('seed-input').value.trim() || String(Date.now());
+  state.seed = seed;
+
+  // Gewählte Themen
+  state.gewaehlteThemen = [];
+  state.mitCanten = false;
+  document.querySelectorAll('#setup-themen-grid input:checked').forEach(cb => {
+    if (cb.value === 'canten') state.mitCanten = true;
+    else state.gewaehlteThemen.push(cb.value);
+  });
+
+  if (!state.gewaehlteThemen.length && !state.mitCanten) return;
+
+  // RNG
+  const rng = seedRng(seed);
+
+  // Fragen pro Thema shuffeln
+  state.pruefKarten = {};
+  for (const t of state.gewaehlteThemen) {
+    const fragen = getFragenFuerThema(t);
+    state.pruefKarten[t] = shuffle(fragen, rng);
+  }
+
+  // Canten shuffeln
+  state.pruefCantenList = state.mitCanten ? shuffle(CANTEN[state.pruefung], rng) : [];
+
+  // Scores initialisieren
+  state.pruefScores = {};
+  for (const t of state.gewaehlteThemen) {
+    const fragen = state.pruefKarten[t];
+    const stern = fragen.filter(f => f.wichtigkeit === '★' || (typeof f.wichtigkeit==='object' && f.wichtigkeit[state.pruefung]==='★')).length;
+    state.pruefScores[t] = { total: 0, stern: 0, totalMax: fragen.length, sternMax: stern, gezeigt: 0 };
+  }
+  if (state.mitCanten) {
+    state.pruefScores['_canten'] = { total: 0, stern: 0, totalMax: state.pruefCantenList.length,
+      sternMax: state.pruefCantenList.filter(c=>c.pflicht).length, gezeigt: 0 };
+  }
+
+  // UI
+  document.getElementById('pruef-pruefung-badge').textContent = state.pruefung;
+  document.getElementById('pruef-vulgos-bar').textContent = state.vulgos.length ? state.vulgos.join(', ') : '';
+  document.getElementById('cant-sidebar').classList.toggle('hidden', !state.mitCanten);
+
+  showScreen('screen-pruef');
+  renderCantSidebar();
+  zeigeThemenWahl();
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRÜFUNGSMODUS – ABLAUF
+══════════════════════════════════════════════════════════════════════════ */
+let pruefAktivFrage = null;
+let pruefAktivIstCant = false;
+
+function zeigeThemenWahl() {
+  document.getElementById('pruef-karte-wrap').style.display = 'none';
+  document.getElementById('themen-wahl').style.display = 'block';
+
+  const grid = document.getElementById('themen-wahl-grid');
+  grid.innerHTML = '';
+  for (const t of state.gewaehlteThemen) {
+    const score = state.pruefScores[t];
+    const remaining = score.totalMax - score.gezeigt;
+    const fertig = remaining === 0;
+    const label = {
+      Biercomment: 'Biercomment', Centralstatuten: 'Centralstatuten',
+      Farben_Geschaeftsordnung: 'Farben & GO', Geschichte: 'Geschichte',
+      SchweizGeschichte: 'Schweizer Geschichte', Sektionsstatuten: 'Sektionsstatuten'
+    }[t] || t;
+    const btn = document.createElement('button');
+    btn.className = `themen-wahl-btn ${fertig ? 'fertig' : ''}`;
+    btn.disabled = fertig;
+    btn.innerHTML = `${label}<span class="tw-count">${fertig ? '✓ abgeschlossen' : `${remaining} Fragen verbleibend`}</span>`;
+    btn.onclick = () => starteThema(t);
+    grid.appendChild(btn);
+  }
+
+  // Alle fertig?
+  const alleFertig = state.gewaehlteThemen.every(t => state.pruefScores[t].gezeigt >= state.pruefScores[t].totalMax);
+  if (alleFertig) beendenPruefung();
+}
+
+function starteThema(t) {
+  state.pruefThema = t;
+  state.blockCount = 0;
+  document.getElementById('themen-wahl').style.display = 'none';
+  document.getElementById('pruef-karte-wrap').style.display = 'block';
+  naechsteFrage();
+}
+
+function naechsteFrage() {
+  pruefAktivIstCant = false;
+  state.aktiveCantIdx = null;
+
+  const t = state.pruefThema;
+  const score = state.pruefScores[t];
+  const fragen = state.pruefKarten[t];
+  const idx = score.gezeigt;
+
+  // 5er-Block voll oder Thema fertig?
+  if (state.blockCount >= 5 || idx >= fragen.length) {
+    if (idx >= fragen.length) {
+      // Thema komplett
+      document.getElementById('themen-wahl').style.display = 'block';
+      document.getElementById('pruef-karte-wrap').style.display = 'none';
+      zeigeThemenWahl();
+    } else {
+      // Block voll → Themenwahl
+      state.blockCount = 0;
+      zeigeThemenWahl();
+    }
+    return;
+  }
+
+  const f = fragen[idx];
+  pruefAktivFrage = f;
+  score.gezeigt++;
+  state.blockCount++;
+
+  const p = state.pruefung;
+  const kontextKey = ['paragraph','artikel','themenbereich','kapitel'].find(k => f[k] !== undefined && f[k] !== '');
+  const kontext = kontextKey ? f[kontextKey] : '';
+  const istStern = f.wichtigkeit === '★' || (typeof f.wichtigkeit==='object' && f.wichtigkeit[p]==='★');
+  const label = { Biercomment:'Biercomment', Centralstatuten:'Centralstatuten',
+    Farben_Geschaeftsordnung:'Farben & GO', Geschichte:'Geschichte',
+    SchweizGeschichte:'Schweizer Geschichte', Sektionsstatuten:'Sektionsstatuten' }[t] || t;
+
+  document.getElementById('pruef-thema-name').textContent = label;
+  document.getElementById('pruef-block-info').textContent = `Frage ${state.blockCount}/5 · Block`;
+
+  const card = document.getElementById('pruef-card');
+  card.className = 'pruef-card';
+  document.getElementById('pruef-card-tag').innerHTML =
+    `${f.art}${istStern ? ' <span class="star">★ Pflicht</span>' : ''}${kontext ? ' · ' + kontext : ''}`;
+  document.getElementById('pruef-question').textContent = f.frage;
+
+  // Antwort vorbereiten
+  const antwortObj = f.antwort;
+  const hatVarianten = typeof antwortObj === 'object' && (antwortObj.BP || antwortObj.BFP);
+  const antwortText = hatVarianten ? (antwortObj[p] || '') : (antwortObj || '');
+  document.getElementById('pruef-answer').textContent = antwortText;
+
+  const hinweisObj = f.hinweis;
+  const hinweisText = typeof hinweisObj === 'object' ? (hinweisObj[p] || '') : (hinweisObj || '');
+  const hinweisEl = document.getElementById('pruef-hinweis');
+  hinweisEl.style.display = hinweisText ? 'block' : 'none';
+  hinweisEl.textContent = hinweisText ? `Tipp: ${hinweisText}` : '';
+
+  document.getElementById('pruef-source').textContent = f.quelle ? `Quelle: ${f.quelle}` : '';
+  document.getElementById('pruef-answer-wrap').classList.remove('visible');
+  document.getElementById('btn-show-answer').style.display = '';
+  document.getElementById('btn-weiter').style.display = 'none';
+  renderCantSidebar();
+}
+
+function showAnswer() {
+  document.getElementById('pruef-answer-wrap').classList.add('visible');
+  document.getElementById('btn-show-answer').style.display = 'none';
+  document.getElementById('btn-weiter').style.display = '';
+  // Score zählen (vereinfacht: jede gezeigte Frage = 1 Punkt möglich; Prüfer entscheidet mental)
+  if (!pruefAktivIstCant && pruefAktivFrage) {
+    const t = state.pruefThema;
+    const p = state.pruefung;
+    const istStern = pruefAktivFrage.wichtigkeit === '★' ||
+      (typeof pruefAktivFrage.wichtigkeit==='object' && pruefAktivFrage.wichtigkeit[p]==='★');
+    state.pruefScores[t].total++;
+    if (istStern) state.pruefScores[t].stern++;
+  }
+}
+
+/* ── Cant Sidebar Prüfungsmodus ──────────────────────────────────────────── */
+function renderCantSidebar() {
+  if (!state.mitCanten) return;
+  const list = document.getElementById('cant-list');
+  list.innerHTML = '';
+  for (let i=0; i<state.pruefCantenList.length; i++) {
+    const c = state.pruefCantenList[i];
+    const score = state.pruefScores['_canten'];
+    const done = (score.gezeigt > i); // einfach: schon gezeigt = done
+    const active = state.aktiveCantIdx === i;
+    const item = document.createElement('button');
+    item.className = `cant-list-item${active?' active':''}${done?' done':''}`;
+    item.innerHTML = `
+      <span>${c.name}${c.pflicht ? ' <span class="cant-pflicht">★</span>' : ''}</span>
+      ${active ? '<button class="cant-skip-btn" onclick="skipCant(event)">↩</button>' : ''}
+    `;
+    item.onclick = () => jumpToCant(i);
+    list.appendChild(item);
+  }
+}
+
+function jumpToCant(idx) {
+  if (state.aktiveCantIdx === idx) return;
+  const c = state.pruefCantenList[idx];
+  state.aktiveCantIdx = idx;
+  pruefAktivIstCant = true;
+
+  document.getElementById('pruef-thema-name').textContent = 'Canten';
+  document.getElementById('pruef-block-info').textContent = '';
+
+  const card = document.getElementById('pruef-card');
+  card.className = 'pruef-card cant-card';
+  document.getElementById('pruef-card-tag').innerHTML =
+    `<span class="cant-card-label">Cant</span> ${c.pflicht ? '<span class="star">★ Pflicht</span>' : ''}`;
+  document.getElementById('pruef-question').textContent = `${c.name} — ${c.strophen}`;
+  document.getElementById('pruef-answer').textContent = '';
+  document.getElementById('pruef-hinweis').style.display = 'none';
+  document.getElementById('pruef-source').textContent = '';
+  document.getElementById('pruef-answer-wrap').classList.remove('visible');
+  document.getElementById('btn-show-answer').style.display = '';
+  document.getElementById('btn-weiter').style.display = 'none';
+
+  document.getElementById('themen-wahl').style.display = 'none';
+  document.getElementById('pruef-karte-wrap').style.display = 'block';
+
+  // Score
+  const score = state.pruefScores['_canten'];
+  score.gezeigt = Math.max(score.gezeigt, idx+1);
+  score.total++;
+  if (c.pflicht) score.stern++;
+
+  renderCantSidebar();
+}
+
+function skipCant(e) {
+  e.stopPropagation();
+  state.aktiveCantIdx = null;
+  pruefAktivIstCant = false;
+  renderCantSidebar();
+  // Zurück zur letzten Frage oder Themenwahl
+  if (state.pruefThema) naechsteFrage();
+  else zeigeThemenWahl();
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   AUSWERTUNG
+══════════════════════════════════════════════════════════════════════════ */
+function beendenPruefung() {
+  document.getElementById('ausw-pruefung-badge').textContent = state.pruefung;
+  const meta = [];
+  if (state.vulgos.length) meta.push(state.vulgos.join(', '));
+  if (state.seed) meta.push(`Seed: ${state.seed}`);
+  document.getElementById('ausw-meta').textContent = meta.join(' · ');
+
+  const cont = document.getElementById('ausw-themen');
+  cont.innerHTML = '';
+
+  const themenLabels = {
+    Biercomment:'Biercomment', Centralstatuten:'Centralstatuten',
+    Farben_Geschaeftsordnung:'Farben & GO', Geschichte:'Geschichte',
+    SchweizGeschichte:'Schweizer Geschichte', Sektionsstatuten:'Sektionsstatuten',
+    _canten: 'Canten'
+  };
+
+  const alleThemen = [...state.gewaehlteThemen, ...(state.mitCanten ? ['_canten'] : [])];
+  for (const t of alleThemen) {
+    const s = state.pruefScores[t];
+    if (!s || s.gezeigt === 0) continue;
+    const label = themenLabels[t] || t;
+
+    const totalPct = s.totalMax ? Math.round(s.total / s.totalMax * 100) : 0;
+    const sternPct = s.sternMax ? Math.round(s.stern / s.sternMax * 100) : 0;
+
+    const barClass = (pct) => pct >= 75 ? 'gut' : pct >= 50 ? 'mittel' : 'schlecht';
+
+    const div = document.createElement('div');
+    div.className = 'auswertung-thema';
+    div.innerHTML = `
+      <h3>${label}</h3>
+      <div class="score-row">
+        <span class="score-label">Gesamt</span>
+        <span class="score-val">${s.total} / ${s.totalMax}</span>
+        <div class="score-bar-wrap"><div class="score-bar-fill ${barClass(totalPct)}" style="width:${totalPct}%"></div></div>
+      </div>
+      ${s.sternMax > 0 ? `
+      <div class="score-row">
+        <span class="score-label">★ Pflichtfragen</span>
+        <span class="score-val">${s.stern} / ${s.sternMax}</span>
+        <div class="score-bar-wrap"><div class="score-bar-fill ${barClass(sternPct)}" style="width:${sternPct}%"></div></div>
+      </div>` : ''}
+    `;
+    cont.appendChild(div);
+  }
+
+  showScreen('screen-auswertung');
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   KEYBOARD SHORTCUTS (Lernmodus)
+══════════════════════════════════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  const ls = document.getElementById('screen-learn');
+  if (!ls.classList.contains('active')) return;
+  if (state.thema === 'canten') return;
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); state.isFlipped ? navigateCard(1) : flipCard(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); navigateCard(-1); }
+  if (e.key === 'Enter') { e.preventDefault(); toggleGelernt(); }
+});
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════════════════════════════════════ */
+loadData().then(() => {
+  console.log('✅ Daten geladen');
+}).catch(err => {
+  console.error('Fehler beim Laden der Daten:', err);
+  document.getElementById('screen-start').insertAdjacentHTML('beforeend',
+    '<p style="color:var(--red);margin-top:1rem">⚠️ Daten konnten nicht geladen werden. Bitte Seite als lokalen Server öffnen (nicht direkt als Datei).</p>'
+  );
+});
+</script>
+</body>
+</html>
