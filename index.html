@@ -1258,9 +1258,9 @@ function weightedShuffle(karten) {
 ══════════════════════════════════════════════════════════════════════════ */
 async function loadData() {
   const [fragenRes, bpRes, bfpRes] = await Promise.all([
-    fetch('data/fragen.json'),
-    fetch('data/Cantenliste_BP.txt'),
-    fetch('data/Cantenliste_BFP.txt'),
+    fetch('fragen.json'),
+    fetch('Cantenliste_BP.txt'),
+    fetch('Cantenliste_BFP.txt'),
   ]);
   DATA = await fragenRes.json();
   CANTEN.BP  = parseCantenliste(await bpRes.text(), 'BP');
