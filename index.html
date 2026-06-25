@@ -386,6 +386,11 @@ input  { font-family: inherit; }
   margin-bottom: .75rem;
   display: flex;
   gap: .5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+@media (max-width: 767px) {
+  .card-tag { font-size: .58rem; letter-spacing: .07em; gap: .25rem; margin-bottom: .4rem; }
 }
 .card-tag .pflicht-star { color: var(--pflicht); }
 .card-question {
