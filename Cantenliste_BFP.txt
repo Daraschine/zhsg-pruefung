@@ -55,6 +55,7 @@ STUDENTENLIEDER
 [ ]  Student sein wenn die Veilchen blühen
 [ ]  Trautes Schätzchen
 [ ]  Und wenn sich der Schwarm verlaufen hat
+[ ]  Vom hohen Olymp herab
 [+]  Des Trinkers Testament
 
 ================================================================================

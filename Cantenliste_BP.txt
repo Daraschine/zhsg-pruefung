@@ -9,10 +9,6 @@ LEGENDE
 [ALLE]  Alle Strophen müssen gelernt werden
 [1]     Erste Strophe muss beherrscht werden
 
-Zusatz: 6 Canten aus der Liste müssen vollständig (alle Strophen) auswendig
-gelernt und schriftlich beim CM eingereicht werden (vor Prüfungsantritt).
-Bis zu 5 nicht-Pflichtcanten können durch eigene Wahl ersetzt werden (Ersatzcanten).
-
 ================================================================================
 ZOFINGERLIEDER
 ================================================================================
@@ -37,12 +33,12 @@ STUDENTENLIEDER
 
    [ALLE]  Ah glu glu
    [1]     Beresinalied
-[*][1]     Ca ca geschmauset
+   [1]     Ca ca geschmauset
    [ALLE]  Gaudeamus igitur
    [1]     Heisst ein Haus zum Schweizerdegen
-[*][ALLE]  Fritzli Lützelmaa
+   [ALLE]  Fritzli Lützelmaa
    [1]     Là-haut sur la Montagne
-[*][ALLE]  Vom hohen Olymp herab
+   [ALLE]  Vom hohen Olymp herab
    [1]     Von Ferne sei herzliche gegrüsset
    [1]     Als wir jüngst in Regensburg waren
    [1]     Avez-vous vu?
@@ -51,21 +47,21 @@ STUDENTENLIEDER
    [1]     Chevaliers de la table ronde
    [1]     Crambambuli
    [1]     Das war der Graf von Rüdesheim
-   [1]     Die Gedanken sind frei
+   [ALLE]  Die Gedanken sind frei
    [ALLE]  Ein Heller und ein Batzen
    [1]     Gilberte de Courgenay
    [1]     Grad aus dem Wirtshaus
-[*][1]     Hammerschmied
+   [1]     Hammerschmied
    [1]     Heidelberg, du Jugendbronnen
    [1]     Hier sind wir versammelt
    [ALLE]  Im Krug zum grünen Kranze
    [1]     Leibarzt und Trinker
    [ALLE]  Oh alte Burschenherrlichkeit
    [1]     Papst und Sultan
-   [ALLE]  Rundgesang
+   [1]     Rundgesang
    [1]     Student sein, wenn die Veilchen blühen
    [1]     Trautes Schätzchen
-[*][1]     Trinke nie ein Glas zu wenig
+   [1]     Trinke nie ein Glas zu wenig
    [1]     Und wenn sich der Schwarm verlaufen hat
 [*][ALLE]  Des Trinkers Testament
 
@@ -85,10 +81,3 @@ CHANSONS PAILLARDES
 [1]  En revenant de Nantes
 [1]  Wir wollen ein Klösterlein bauen
 
-================================================================================
-SEMESTERCANTUS
-================================================================================
-
-[ALLE]  Semestercantus  (gemäss Entscheid Commission FS23)
-
-================================================================================
