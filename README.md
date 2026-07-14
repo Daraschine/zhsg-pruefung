@@ -10,10 +10,9 @@ https://daraschine.github.io/zhsg-pruefung/
 
 ```
 index.html          ← Einzige HTML-Datei (kein Build nötig)
-data/
-  BP&BFP_Fragen.json     ← Alle Fragen (aus excel_to_json.py generiert)
-  Cantenliste_BP.txt
-  Cantenliste_BFP.txt
+BP&BFP_Fragen.json     ← Alle Fragen (aus excel_to_json.py generiert)
+Cantenliste_BP.txt
+Cantenliste_BFP.txt
 ```
 
 ## Hosting auf GitHub Pages
